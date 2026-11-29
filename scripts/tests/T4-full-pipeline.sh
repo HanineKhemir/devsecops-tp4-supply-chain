@@ -2,6 +2,8 @@
 # T4 - Full pipeline on clean, compliant code: deploy allowed, SBOM generated, pod running.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# Start from scratch so the pod in the evidence is a fresh admission.
+kubectl -n tp-app delete deploy tp-app --ignore-not-found --wait=true
 ./scripts/ci-local.sh
 P="$(kubectl -n tp-app get pod -l app=tp-app -o name | head -1)"
 echo; echo "### Kyverno verdict recorded on the pod"

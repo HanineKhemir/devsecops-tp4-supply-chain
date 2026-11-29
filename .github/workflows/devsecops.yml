@@ -205,10 +205,16 @@ jobs:
         run: |
           docker build -q --label "unsigned=${GITHUB_RUN_ID}" -t "$PUSH_REPO:unsigned" .
           d="$(docker push "$PUSH_REPO:unsigned" | sed -n 's/.*digest: \(sha256:[0-9a-f]\{64\}\).*/\1/p' | tail -1)"
-          if kubectl -n tp-app run unsigned --restart=Never --image="$CLUSTER_REPO@$d"; then
+          # Same hardened Deployment, only the image changes: PSA has nothing to object to,
+          # so a rejection can only come from the signature policy.
+          sed -E "s#image: .*/tp-app@sha256:[0-9a-f]{64}#image: $CLUSTER_REPO@$d#; s/name: tp-app$/name: tp-app-unsigned/" \
+            k8s/deployment.yaml > /tmp/unsigned.yaml
+          if kubectl apply -f /tmp/unsigned.yaml 2> /tmp/err.txt; then
             echo "::error::unsigned image was admitted"; exit 1
           fi
-          echo "unsigned image rejected by Kyverno, as expected"
+          cat /tmp/err.txt
+          grep -q "verify-image-signature" /tmp/err.txt
+          echo "unsigned image rejected by Kyverno verify-image-signature, as expected"
 
       - name: Publish signed image to GHCR (main only)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'

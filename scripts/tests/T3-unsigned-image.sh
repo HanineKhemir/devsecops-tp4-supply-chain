@@ -12,6 +12,8 @@ docker build -q --label "built-on=$(hostname)-$(date +%s)" -t localhost:5001/tp-
 DIGEST="$(docker push localhost:5001/tp-app:dev-unsigned | sed -n 's/.*digest: \(sha256:[0-9a-f]\{64\}\).*/\1/p' | tail -1)"
 echo "pushed localhost:5001/tp-app@$DIGEST (no signature)"
 [ "$DIGEST" != "$(cat reports/deployed-digest.txt)" ] || { echo "same digest as the signed CI image, aborting"; exit 1; }
+docker tag localhost:5001/tp-app:dev-unsigned localhost:5001/tp-app:latest
+docker push -q localhost:5001/tp-app:latest >/dev/null  # so 3b hits a real, unsigned :latest
 cosign verify --key cosign.pub --insecure-ignore-tlog --allow-http-registry "localhost:5001/tp-app@$DIGEST" >/dev/null 2>&1 \
   && echo "unexpected: image is signed" || echo "cosign verify: no valid signature (as expected)"
 

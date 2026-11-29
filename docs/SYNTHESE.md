@@ -49,7 +49,7 @@ Après durcissement : 0 HIGH/CRITICAL pour Trivy, 89/89 contrôles réussis pour
 | Jeton de ServiceAccount monté (CKV_K8S_38) | Accès à l'API Kubernetes en cas de compromission | `automountServiceAccountToken: false` |
 | Namespace `default` (CKV_K8S_21) | Pas d'isolation | Namespace `tp-app` avec Pod Security Admission `restricted` |
 | Pas de probes (CKV_K8S_8/9) | Pods défaillants qui reçoivent du trafic | readiness et liveness sur `/api/health` |
-| Pas de NetworkPolicy (CKV2_K8S_6) | Mouvement latéral, exfiltration | `default-deny-all` (entrée et sortie), puis entrée TCP 8080 depuis les pods `access=tp-app` ou le namespace `ingress-nginx`, sortie DNS uniquement |
+| Pas de NetworkPolicy (relevé par l'audit, aucun contrôle Checkov ne l'a signalé) | Mouvement latéral, exfiltration | `default-deny-all` (entrée et sortie), puis entrée TCP 8080 depuis les pods `access=tp-app` ou le namespace `ingress-nginx`, sortie DNS uniquement |
 
 Image Docker :
 
@@ -57,9 +57,11 @@ Image Docker :
 - base Chainguard (Wolfi) épinglée par digest, sans shell ni gestionnaire de paquets ;
 - `pip` retiré de l'image finale.
 
-Le scan d'image du pipeline a d'ailleurs bloqué une première version : `pip` embarquait
-`pkg_resources` issu de setuptools 70.3.0 (CVE-2025-47273, HIGH). Retirer `pip` du
-runtime a supprimé la CVE et réduit la surface d'attaque.
+Le scan d'image du pipeline a d'ailleurs bloqué une première version. Trivy signalait
+setuptools 70.3.0 (CVE-2025-47273, HIGH) dans la couche du virtualenv, sans chemin de
+fichier précis. La seule autre dépendance de cette couche, hors application, était
+`pip`. Retirer `pip` de l'image finale a fait disparaître l'alerte et réduit la surface
+d'attaque.
 
 Les mêmes règles sont vérifiées trois fois :
 
@@ -102,6 +104,13 @@ kubectl apply ─▶ API server ─▶ webhook Kyverno verifyImages ─▶ signa
    tout Pod qui est root, privilégié, avec escalade de privilèges, capabilities non
    supprimées, système de fichiers en écriture, tag `:latest` ou image sans digest.
    Même une image signée ne peut pas être lancée avec une configuration dangereuse.
+   Dans le cluster, le Pod Security Admission `restricted` du namespace intervient
+   avant le webhook Kyverno : il bloque root et privilégié en premier, et la politique
+   de signature bloque `:latest` en premier. Les 5 règles de `pod-hardening` sont donc
+   prouvées hors cluster, avec le CLI Kyverno sur le manifeste de départ : 5 échecs
+   sur le manifeste initial, 5 succès sur le manifeste durci
+   (`evidence/kyverno-cli-pod-hardening.log`). En cluster, la règle système de
+   fichiers en écriture a été observée en direct (T3c).
 6. **Traçabilité.** Le SBOM est conservé comme artefact de build. Il est aussi attaché
    à l'image sous forme d'attestation signée : on sait exactement quels composants
    tournent en production, et une nouvelle CVE peut être recherchée sans re-scanner.
@@ -116,7 +125,7 @@ Ces droits sont réservés aux administrateurs, pas aux développeurs.
 |---|---|---|---|
 | T1 | Commit d'une fausse clé AWS | Commit rejeté par le hook pre-commit (règle `aws-access-token`) ; le stage CI `secret-scan` échoue sur le même contenu | `evidence/T1-secret-commit.log` |
 | T2 | `privileged: true` dans le manifeste | Pipeline arrêté au stage 2 (KSV-0017 HIGH) ; le stage `build` n'est jamais atteint | `evidence/T2-privileged-manifest.log` |
-| T3 | Image construite et poussée en local, puis `kubectl apply` | Refus par Kyverno : `no signatures found`. Un Pod `:latest` est aussi refusé. Une image signée mais en écriture est refusée par `pod-hardening`, une image privilégiée par PSA. Contrôle : un Pod signé et durci est admis | `evidence/T3-unsigned-image.log` |
+| T3 | Image construite et poussée en local, puis `kubectl apply` | 3a Deployment et 3b Pod `:latest` : refus par Kyverno `verify-image-signature` (`no signatures found`). 3c image signée mais système de fichiers en écriture : refus par Kyverno `pod-hardening`. 3d image signée mais privilégiée : refus par PSA `restricted`. Contrôle : un Pod signé et durci est admis | `evidence/T3-unsigned-image.log`, `evidence/kyverno-cli-pod-hardening.log` |
 | T4 | Pipeline complet sur du code sain | Toutes les gates passent ; SBOM de 38 bibliothèques ; image signée et attestée ; Kyverno annote `verify-images: pass` ; pod `Running`, `/api/health` répond `ok` | `evidence/T4-full-pipeline.log` |
 
 Remarque sur T3 : le build est reproductible. Reconstruire en local exactement le même

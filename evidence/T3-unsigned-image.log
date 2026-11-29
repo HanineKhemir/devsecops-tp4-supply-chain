@@ -1,5 +1,5 @@
 ### local build + push (bypassing CI)
-pushed localhost:5001/tp-app@sha256:0f976855dd8f9fb061a240c369dde44fbffa94681346acc41eb4e26c18826fb8 (no signature)
+pushed localhost:5001/tp-app@sha256:dd8e57fc9e851f0193412ffcf08e24cea8a385b6428d60c90f011e8c9c8d5738 (no signature)
 cosign verify: no valid signature (as expected)
 
 ### 3a. kubectl apply of the hardened Deployment pointing at the unsigned digest
@@ -8,7 +8,7 @@ Error from server: error when creating "STDIN": admission webhook "mutate.kyvern
 resource Deployment/tp-app/tp-app-unsigned was blocked due to the following policies 
 
 verify-image-signature:
-  autogen-require-ci-signature: 'failed to verify image kind-registry:5000/tp-app@sha256:0f976855dd8f9fb061a240c369dde44fbffa94681346acc41eb4e26c18826fb8: .attestors[0].entries[0].keys: no signatures found'
+  autogen-require-ci-signature: 'failed to verify image kind-registry:5000/tp-app@sha256:dd8e57fc9e851f0193412ffcf08e24cea8a385b6428d60c90f011e8c9c8d5738: .attestors[0].entries[0].keys: no signatures found'
 => rejected by the admission controller
 
 ### 3b. kubectl run with a mutable tag (unsigned + :latest)
@@ -17,7 +17,7 @@ Error from server: admission webhook "mutate.kyverno.svc-fail" denied the reques
 resource Pod/tp-app/rogue was blocked due to the following policies 
 
 verify-image-signature:
-  require-ci-signature: 'failed to verify image kind-registry:5000/tp-app:latest: .attestors[0].entries[0].keys: image tag not found: GET http://kind-registry:5000/v2/tp-app/manifests/latest: MANIFEST_UNKNOWN: manifest unknown; map[Tag:latest]'
+  require-ci-signature: 'failed to verify image kind-registry:5000/tp-app:latest: .attestors[0].entries[0].keys: no signatures found'
 => rejected by the admission controller
 
 ### 3c. signed image, PSA-compliant, but writable root filesystem (Kyverno pod-hardening)
