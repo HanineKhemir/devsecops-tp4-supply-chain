@@ -1,0 +1,42 @@
+# Policy 1 - Supply chain: only images signed by the CI Cosign key may run in tp-app.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-image-signature
+  annotations:
+    policies.kyverno.io/title: Verify Cosign signature of images
+    policies.kyverno.io/category: Supply Chain Security
+    policies.kyverno.io/description: >-
+      Every container image deployed in the tp-app namespace must carry a valid
+      Cosign signature made with the private key held by the CI pipeline.
+      The tag is also resolved and pinned to its digest (mutateDigest).
+spec:
+  background: false
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: require-ci-signature
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["tp-app"]
+      verifyImages:
+        - imageReferences: ["*"]
+          failureAction: Enforce
+          required: true
+          mutateDigest: true
+          verifyDigest: true
+          attestors:
+            - count: 1
+              entries:
+                - keys:
+                    publicKeys: |-
+                      -----BEGIN PUBLIC KEY-----
+                      MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEFCwSI5j0Et9uWoiVEMIfxSgOqbGX
+                      K21poQBjWoHVsOe+1GX8wPlam/LZ49ZVUJHiH/pa78/x5O7/Yq66qUPkrA==
+                      -----END PUBLIC KEY-----
+                    # Lab signs offline (no public Rekor/CT log upload).
+                    rekor:
+                      ignoreTlog: true
+                    ctlog:
+                      ignoreSCT: true

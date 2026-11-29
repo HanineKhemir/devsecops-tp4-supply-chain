@@ -1,0 +1,246 @@
+
+[1;34m==> [11:28:14] 1/9 secret-scan: gitleaks on the full git history + working tree[0m
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m11:28AM[0m [32mINF[0m [1m3 commits scanned.[0m
+[90m11:28AM[0m [32mINF[0m [1mscanned ~23874 bytes (23.87 KB) in 62.2ms[0m
+[90m11:28AM[0m [32mINF[0m [1mno leaks found[0m
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m11:28AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m11:28AM[0m [32mINF[0m [1mscanned ~161 bytes (161 bytes) in 39.8ms[0m
+[90m11:28AM[0m [32mINF[0m [1mno leaks found[0m
+
+[1;34m==> [11:28:14] 2/9 iac-scan: trivy config + checkov (fail on HIGH/CRITICAL)[0m
+2026-11-29T11:28:15+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T11:28:15+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-11-29T11:28:16+01:00	INFO	Detected config files	num=4
+
+Report Summary
+
+┌────────────────────┬────────────┬───────────────────┐
+│       Target       │    Type    │ Misconfigurations │
+├────────────────────┼────────────┼───────────────────┤
+│ deployment.yaml    │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ namespace.yaml     │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ networkpolicy.yaml │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ service.yaml       │ kubernetes │         0         │
+└────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+2026-11-29T11:28:16+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T11:28:16+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-11-29T11:28:16+01:00	INFO	Detected config files	num=1
+
+Report Summary
+
+┌────────────┬────────────┬───────────────────┐
+│   Target   │    Type    │ Misconfigurations │
+├────────────┼────────────┼───────────────────┤
+│ Dockerfile │ dockerfile │         0         │
+└────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+2026-11-29T11:28:16+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T11:28:16+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-11-29T11:28:17+01:00	INFO	Detected config files	num=4
+kubernetes scan results:
+
+Passed checks: 89, Failed checks: 0, Skipped checks: 0
+
+
+Warning: policies/kyverno/pod-hardening.yaml: kyverno.io/v1 ClusterPolicy is deprecated and will be removed in a future release; migrate to ValidatingPolicy, MutatingPolicy, GeneratingPolicy or ImageValidatingPolicy (policies.kyverno.io), see https://kyverno.io/docs/guides/migration-to-cel/
+
+Applying 15 policy rule(s) to 1 resource(s)...
+
+pass: 5, fail: 0, warn: 0, error: 0, skip: 0 
+
+[1;34m==> [11:28:23] 3/9 sast: bandit[0m
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: reports/bandit.json
+
+[1;34m==> [11:28:23] 4/9 sca: pip-audit + trivy fs[0m
+No known vulnerabilities found
+No known vulnerabilities found
+2026-11-29T11:28:36+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-29T11:28:36+01:00	INFO	Number of language-specific files	num=1
+2026-11-29T11:28:36+01:00	INFO	[pip] Detecting vulnerabilities...
+
+Report Summary
+
+┌──────────────────┬──────┬─────────────────┐
+│      Target      │ Type │ Vulnerabilities │
+├──────────────────┼──────┼─────────────────┤
+│ requirements.txt │ pip  │        0        │
+└──────────────────┴──────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+[1;34m==> [11:28:36] 5/9 build image[0m
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.05kB 0.0s done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.0s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for cgr.dev/chainguard/python:latest-dev@sha256:a940d25c3807f523fc5b9bd6e9af0b95f04483d60c7434cd365cdb6fece39cd5
+#4 DONE 0.0s
+
+#5 [internal] load metadata for cgr.dev/chainguard/python:latest@sha256:f166d50e3c50e03e7648641203735fabb68d9f762e6739a15d4e2bde4ae2f24f
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 65B done
+#6 DONE 0.0s
+
+#7 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:f166d50e3c50e03e7648641203735fabb68d9f762e6739a15d4e2bde4ae2f24f
+#7 DONE 0.0s
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:a940d25c3807f523fc5b9bd6e9af0b95f04483d60c7434cd365cdb6fece39cd5
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 198B done
+#9 DONE 0.0s
+
+#10 [build 5/5] RUN pip install --no-cache-dir --require-virtualenv -r requirements.txt  && pip uninstall -y pip  # pip (and its vendored setuptools) is not needed at runtime
+#10 CACHED
+
+#11 [build 3/5] RUN python -m venv /app/venv
+#11 CACHED
+
+#12 [stage-1 4/5] COPY app/app.py app/config.py ./
+#12 CACHED
+
+#13 [build 2/5] WORKDIR /app
+#13 CACHED
+
+#14 [stage-1 2/5] WORKDIR /app
+#14 CACHED
+
+#15 [build 4/5] COPY app/requirements.txt .
+#15 CACHED
+
+#16 [stage-1 3/5] COPY --from=build /app/venv /app/venv
+#16 CACHED
+
+#17 [stage-1 5/5] COPY app/static ./static
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 writing image sha256:65e3ef83d98dca7a37037decc99b89b8f4254014f2c6344943fedbf4238d6785 done
+#18 naming to localhost:5001/tp-app:adfa342 done
+#18 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/upqxo1ket8941mnxjd1tomafr
+
+[1;34m==> [11:28:38] 6/9 image-scan: trivy image (fail on fixable HIGH/CRITICAL)[0m
+2026-11-29T11:28:38+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-29T11:28:38+01:00	INFO	[secret] Secret scanning is enabled
+2026-11-29T11:28:38+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-11-29T11:28:38+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-11-29T11:28:38+01:00	INFO	Detected OS	family="wolfi" version="20230201"
+2026-11-29T11:28:38+01:00	INFO	[wolfi] Detecting vulnerabilities...	pkg_num=30
+2026-11-29T11:28:38+01:00	INFO	Number of language-specific files	num=1
+2026-11-29T11:28:38+01:00	INFO	[python-pkg] Detecting vulnerabilities...
+
+Report Summary
+
+┌─────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+│                                   Target                                    │    Type    │ Vulnerabilities │ Secrets │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ localhost:5001/tp-app:adfa342 (wolfi 20230201)                              │   wolfi    │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/blinker-1.9.0.dist-info/METADATA      │ python-pkg │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/click-8.5.1.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/flask-3.1.3.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/gunicorn-27.0.1.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/itsdangerous-2.2.0.dist-info/METADATA │ python-pkg │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/jinja2-3.1.6.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/markupsafe-3.0.4.dist-info/METADATA   │ python-pkg │        0        │    -    │
+├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/lib/python3.15/site-packages/werkzeug-3.1.9.dist-info/METADATA     │ python-pkg │        0        │    -    │
+└─────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+2026-11-29T11:28:38+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-29T11:28:38+01:00	INFO	[secret] Secret scanning is enabled
+2026-11-29T11:28:38+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-11-29T11:28:38+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-11-29T11:28:38+01:00	INFO	Detected OS	family="wolfi" version="20230201"
+2026-11-29T11:28:38+01:00	INFO	[wolfi] Detecting vulnerabilities...	pkg_num=30
+2026-11-29T11:28:38+01:00	INFO	Number of language-specific files	num=1
+2026-11-29T11:28:38+01:00	INFO	[python-pkg] Detecting vulnerabilities...
+
+[1;34m==> [11:28:38] 7/9 push + SBOM (syft, CycloneDX)[0m
+digest: sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+SBOM components: 1904
+
+[1;34m==> [11:28:43] 8/9 sign image + attach SBOM attestation (cosign)[0m
+Flag --use-signing-config has been deprecated, an offline signing flag will be added in the future; TUF will continue to provide a signing config by default if one is not provided manually
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Flag --tlog-upload has been deprecated, prefer using a --signing-config file with no transparency log services
+Signing artifact...
+Pushing signature to: localhost:5001/tp-app
+Flag --use-signing-config has been deprecated, an offline signing flag will be added in the future; TUF will continue to provide a signing config by default if one is not provided manually
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Flag --tlog-upload has been deprecated, prefer using a --signing-config file with no transparency log services
+Using payload from: reports/sbom.cdx.json
+Signing artifact...
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the signature.
+
+Verification for localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The signatures were verified against the specified public key
+local verify: OK
+
+[1;34m==> [11:28:44] 9/9 deploy to kind (Kyverno admission decides)[0m
+namespace/tp-app created
+secret/tp-app-secrets created
+namespace/tp-app unchanged
+service/tp-app created
+deployment.apps/tp-app created
+networkpolicy.networking.k8s.io/default-deny-all created
+networkpolicy.networking.k8s.io/tp-app created
+Waiting for deployment "tp-app" rollout to finish: 0 of 1 updated replicas are available...
+deployment "tp-app" successfully rolled out
+NAME                      READY   STATUS    RESTARTS   AGE   IP           NODE                           NOMINATED NODE   READINESS GATES
+tp-app-574f95f5f8-f2wpk   1/1     Running   0          8s    10.244.0.9   tp-supplychain-control-plane   <none>           <none>

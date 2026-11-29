@@ -5,7 +5,8 @@ WORKDIR /app
 RUN python -m venv /app/venv
 ENV PATH="/app/venv/bin:$PATH"
 COPY app/requirements.txt .
-RUN pip install --no-cache-dir --require-virtualenv -r requirements.txt
+RUN pip install --no-cache-dir --require-virtualenv -r requirements.txt \
+ && pip uninstall -y pip  # pip (and its vendored setuptools) is not needed at runtime
 
 # Runtime stage: minimal image (no shell, no package manager), non-root user.
 FROM cgr.dev/chainguard/python:latest@sha256:f166d50e3c50e03e7648641203735fabb68d9f762e6739a15d4e2bde4ae2f24f

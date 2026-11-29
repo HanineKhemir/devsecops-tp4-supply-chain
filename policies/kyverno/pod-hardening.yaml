@@ -1,0 +1,78 @@
+# Policy 2 - Workload hardening (mirror of the Step 2 rules), enforced at admission.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: pod-hardening
+  annotations:
+    policies.kyverno.io/title: Pod hardening baseline
+    policies.kyverno.io/category: Pod Security
+    policies.kyverno.io/description: >-
+      Rejects pods in tp-app that run as root, are privileged, allow privilege
+      escalation, keep Linux capabilities, have a writable root filesystem or
+      use a mutable ":latest" tag.
+spec:
+  background: true
+  rules:
+    - name: disallow-root
+      match: &tpapp
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["tp-app"]
+      validate:
+        failureAction: Enforce
+        message: "Running as root is forbidden: set runAsNonRoot=true and a non-zero runAsUser."
+        pattern:
+          spec:
+            =(securityContext):
+              =(runAsUser): ">0"
+            containers:
+              - securityContext:
+                  runAsNonRoot: true
+                  =(runAsUser): ">0"
+    - name: disallow-privileged
+      match: *tpapp
+      validate:
+        failureAction: Enforce
+        message: "Privileged containers and privilege escalation are forbidden."
+        pattern:
+          spec:
+            =(initContainers):
+              - =(securityContext):
+                  =(privileged): "false"
+            containers:
+              - securityContext:
+                  =(privileged): "false"
+                  allowPrivilegeEscalation: "false"
+    - name: drop-all-capabilities-readonly-fs
+      match: *tpapp
+      validate:
+        failureAction: Enforce
+        message: "Containers must drop ALL capabilities and use a read-only root filesystem."
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  readOnlyRootFilesystem: true
+                  capabilities:
+                    drop: ["ALL"]
+    - name: disallow-latest-tag
+      match: *tpapp
+      validate:
+        failureAction: Enforce
+        message: "The mutable ':latest' tag is forbidden: use an immutable version or a digest."
+        pattern:
+          spec:
+            =(initContainers):
+              - image: "!*:latest*"
+            containers:
+              - image: "!*:latest*"
+    - name: require-image-digest
+      match: *tpapp
+      validate:
+        failureAction: Enforce
+        message: "Images must be referenced by an immutable SHA-256 digest."
+        pattern:
+          spec:
+            containers:
+              - image: "*@sha256:*"
