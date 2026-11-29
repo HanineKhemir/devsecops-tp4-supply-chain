@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>TP Supply Chain</title></head>
+<body>
+  <h1>Factures</h1>
+  <ul id="items"></ul>
+  <script>
+    fetch("/api/items").then(r => r.json()).then(d => {
+      const ul = document.getElementById("items");
+      d.items.forEach(i => {
+        const li = document.createElement("li");
+        li.textContent = `${i.name} : ${i.amount} EUR`;
+        ul.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
