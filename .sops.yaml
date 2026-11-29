@@ -1,0 +1,6 @@
+# SOPS rules: every secrets/*.enc.yaml is encrypted for the Age recipient below.
+# Only the data/stringData values are encrypted; keys and metadata stay readable.
+creation_rules:
+  - path_regex: secrets/.*\.enc\.yaml$
+    encrypted_regex: ^(data|stringData)$
+    age: age1udumhuaqqa0l45468cl0xet7w0868hp6pmxmunx3qr0pjwnxasts0nw5f0

@@ -1,0 +1,11 @@
+# Private keys and local secrets: never committed
+.keys/
+*.key
+*.password
+.env
+secrets/*.dec.yaml
+# Build outputs
+reports/
+__pycache__/
+.venv/
+.DS_Store

@@ -1,0 +1,12 @@
+# Gitleaks configuration: default ruleset + project allowlist.
+title = "tp-devsecops-supplychain"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Encrypted SOPS files and redacted evidence logs"
+paths = [
+  '''secrets/.*\.enc\.yaml''',
+  '''evidence/.*\.log''',
+]

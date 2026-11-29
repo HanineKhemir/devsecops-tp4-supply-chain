@@ -1,0 +1,11 @@
+# Install once per clone:  pre-commit install
+# Blocks any commit whose staged changes contain a secret.
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (staged changes)
+        entry: gitleaks git --pre-commit --staged --redact --verbose --config .gitleaks.toml
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
