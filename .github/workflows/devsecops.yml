@@ -1,0 +1,252 @@
+# DevSecOps supply-chain pipeline.
+#
+#   secret-scan ─▶ iac-scan ─┐
+#              ├─▶ sast ─────┼─▶ build-sign-deploy ─▶ defectdojo (bonus, optional)
+#              └─▶ sca ──────┘
+#
+# Every scan job is a blocking gate: no image is built unless secrets, IaC, SAST and
+# SCA are clean. The last job builds, scans, generates the SBOM, signs with Cosign and
+# deploys to an ephemeral Kind cluster where Kyverno enforces the signature.
+#
+# Required secrets (Settings > Environments > production, protected):
+#   COSIGN_PRIVATE_KEY  content of cosign.key (encrypted with COSIGN_PASSWORD)
+#   COSIGN_PASSWORD     password of the Cosign private key
+#   SOPS_AGE_KEY        Age private key able to decrypt secrets/*.enc.yaml
+# Optional (bonus): DEFECTDOJO_URL, DEFECTDOJO_TOKEN, DEFECTDOJO_ENGAGEMENT_ID
+#
+# Third-party actions are pinned to a full commit SHA (a tag can be moved).
+
+name: devsecops
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devsecops-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: 1. secret-scan (gitleaks, full history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # whole history, not only the last commit
+          persist-credentials: false
+      - run: ./scripts/ci/install-tools.sh gitleaks
+      - name: gitleaks on every commit
+        run: |
+          mkdir -p reports
+          gitleaks git . --config .gitleaks.toml --redact --verbose \
+            --report-format json --report-path reports/gitleaks.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: report-gitleaks
+          path: reports/gitleaks.json
+
+  iac-scan:
+    name: 2. iac-scan (trivy config + checkov + kyverno cli)
+    needs: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: |
+          ./scripts/ci/install-tools.sh trivy
+          pip install checkov==3.4.11
+      - name: trivy config (fail on HIGH/CRITICAL)
+        run: |
+          mkdir -p reports
+          trivy config --severity HIGH,CRITICAL --exit-code 1 k8s/
+          trivy config --severity HIGH,CRITICAL --exit-code 1 Dockerfile
+          trivy config --format json --output reports/trivy-config.json k8s/
+      - name: checkov (hard fail)
+        run: |
+          checkov -d k8s --framework kubernetes --compact --quiet \
+            -o cli -o json --output-file-path console,reports/checkov.json
+      - name: kyverno policies against the manifests (shift-left)
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w ghcr.io/kyverno/kyverno-cli:v1.19.2 \
+            apply policies/kyverno/pod-hardening.yaml --resource k8s/deployment.yaml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: report-iac
+          path: reports/
+
+  sast:
+    name: 3. sast (bandit)
+    needs: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install bandit
+      - run: |
+          mkdir -p reports
+          bandit -r app -ll -f json -o reports/bandit.json || true
+          bandit -r app -ll
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: report-sast
+          path: reports/
+
+  sca:
+    name: 4. sca (pip-audit + trivy fs)
+    needs: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: |
+          ./scripts/ci/install-tools.sh trivy
+          pip install pip-audit
+      - run: |
+          mkdir -p reports
+          pip-audit -r app/requirements.txt --strict -f json -o reports/pip-audit.json || true
+          pip-audit -r app/requirements.txt --strict
+          trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 app/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: report-sca
+          path: reports/
+
+  build-sign-deploy:
+    name: 5. build, image-scan, SBOM, sign, deploy (Kyverno)
+    needs: [iac-scan, sast, sca]
+    runs-on: ubuntu-latest
+    environment: production # protected secrets: only this job can read the signing key
+    permissions:
+      contents: read
+      packages: write # push + sign on ghcr.io (main branch only)
+    env:
+      PUSH_REPO: localhost:5001/tp-app
+      CLUSTER_REPO: kind-registry:5000/tp-app
+      GHCR_REPO: ghcr.io/${{ github.repository_owner }}/tp-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v3.1.6
+      - run: ./scripts/ci/install-tools.sh trivy syft sops kind
+
+      - name: Kind cluster + local registry + Kyverno + ClusterPolicies
+        run: ./scripts/setup-cluster.sh
+
+      - name: Build image
+        run: docker build -t "$PUSH_REPO:${GITHUB_SHA::12}" .
+
+      - name: Image scan (fail on fixable HIGH/CRITICAL)
+        run: |
+          mkdir -p reports
+          trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$PUSH_REPO:${GITHUB_SHA::12}"
+          trivy image --format json --output reports/trivy-image.json "$PUSH_REPO:${GITHUB_SHA::12}"
+
+      - name: Push
+        id: push
+        run: |
+          digest="$(docker push "$PUSH_REPO:${GITHUB_SHA::12}" | sed -n 's/.*digest: \(sha256:[0-9a-f]\{64\}\).*/\1/p' | tail -1)"
+          test -n "$digest"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+      - name: SBOM (Syft, CycloneDX + SPDX)
+        run: |
+          syft "$PUSH_REPO@${{ steps.push.outputs.digest }}" \
+            -o cyclonedx-json=reports/sbom.cdx.json -o spdx-json=reports/sbom.spdx.json
+
+      - name: Sign image and attach SBOM attestation (Cosign)
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          flags=(--yes --key env://COSIGN_PRIVATE_KEY --use-signing-config=false --new-bundle-format=false --tlog-upload=false --allow-http-registry)
+          cosign sign "${flags[@]}" "$PUSH_REPO@$DIGEST"
+          cosign attest "${flags[@]}" --type cyclonedx --predicate reports/sbom.cdx.json "$PUSH_REPO@$DIGEST"
+          cosign verify --key cosign.pub --insecure-ignore-tlog --allow-http-registry "$PUSH_REPO@$DIGEST" > /dev/null
+
+      - name: Deploy (Kyverno verifies the signature at admission)
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          sed -i -E "s#image: .*/tp-app@sha256:[0-9a-f]{64}#image: $CLUSTER_REPO@$DIGEST#" k8s/deployment.yaml
+          kubectl apply -f k8s/namespace.yaml
+          sops decrypt secrets/tp-app-secret.enc.yaml | kubectl apply -f -
+          kubectl apply -k k8s/
+          kubectl -n tp-app rollout status deploy/tp-app --timeout=180s
+          kubectl -n tp-app get pods -o wide
+
+      - name: Negative control - an unsigned image must be rejected
+        run: |
+          docker build -q --label "unsigned=${GITHUB_RUN_ID}" -t "$PUSH_REPO:unsigned" .
+          d="$(docker push "$PUSH_REPO:unsigned" | sed -n 's/.*digest: \(sha256:[0-9a-f]\{64\}\).*/\1/p' | tail -1)"
+          if kubectl -n tp-app run unsigned --restart=Never --image="$CLUSTER_REPO@$d"; then
+            echo "::error::unsigned image was admitted"; exit 1
+          fi
+          echo "unsigned image rejected by Kyverno, as expected"
+
+      - name: Publish signed image to GHCR (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          repo="${GHCR_REPO,,}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag "$PUSH_REPO:${GITHUB_SHA::12}" "$repo:${GITHUB_SHA::12}"
+          d="$(docker push "$repo:${GITHUB_SHA::12}" | sed -n 's/.*digest: \(sha256:[0-9a-f]\{64\}\).*/\1/p' | tail -1)"
+          flags=(--yes --key env://COSIGN_PRIVATE_KEY --use-signing-config=false --new-bundle-format=false --tlog-upload=false)
+          cosign sign "${flags[@]}" "$repo@$d"
+          cosign attest "${flags[@]}" --type cyclonedx --predicate reports/sbom.cdx.json "$repo@$d"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: report-image-sbom
+          path: reports/
+
+  defectdojo:
+    name: 6. (bonus) push reports to DefectDojo
+    needs: [build-sign-deploy]
+    if: always() && vars.DEFECTDOJO_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: report-*
+          path: reports
+          merge-multiple: true
+      - env:
+          DEFECTDOJO_URL: ${{ secrets.DEFECTDOJO_URL }}
+          DEFECTDOJO_TOKEN: ${{ secrets.DEFECTDOJO_TOKEN }}
+          DEFECTDOJO_ENGAGEMENT_ID: ${{ secrets.DEFECTDOJO_ENGAGEMENT_ID }}
+        run: ./scripts/defectdojo-import.sh reports

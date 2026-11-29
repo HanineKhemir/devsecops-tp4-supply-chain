@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tp-app-starter
+  namespace: tp-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tp-app
+  template:
+    metadata:
+      labels:
+        app: tp-app
+    spec:
+      containers:
+        - name: tp-app
+          image: tp-app:latest
+          ports:
+            - containerPort: 8080
+          securityContext:
+            runAsUser: 0
+            privileged: true

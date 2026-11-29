@@ -1,0 +1,90 @@
+### diff applied to the manifest
+diff --git a/k8s/deployment.yaml b/k8s/deployment.yaml
+index bcc3b43..61bfc71 100644
+--- a/k8s/deployment.yaml
++++ b/k8s/deployment.yaml
+@@ -35,7 +35,7 @@ spec:
+             runAsNonRoot: true
+             runAsUser: 65532
+             runAsGroup: 65532
+-            privileged: false
++            privileged: true
+             allowPrivilegeEscalation: false
+             readOnlyRootFilesystem: true
+             capabilities:
+
+### pipeline run
+
+[1;34m==> [11:29:36] 1/9 secret-scan: gitleaks on the full git history + working tree[0m
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m11:29AM[0m [32mINF[0m [1m4 commits scanned.[0m
+[90m11:29AM[0m [32mINF[0m [1mscanned ~55468 bytes (55.47 KB) in 126ms[0m
+[90m11:29AM[0m [32mINF[0m [1mno leaks found[0m
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m11:29AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m11:29AM[0m [32mINF[0m [1mscanned ~29 bytes (29 bytes) in 55.3ms[0m
+[90m11:29AM[0m [32mINF[0m [1mno leaks found[0m
+
+[1;34m==> [11:29:36] 2/9 iac-scan: trivy config + checkov (fail on HIGH/CRITICAL)[0m
+2026-11-29T11:29:37+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T11:29:37+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-11-29T11:29:39+01:00	INFO	Detected config files	num=4
+
+Report Summary
+
+┌────────────────────┬────────────┬───────────────────┐
+│       Target       │    Type    │ Misconfigurations │
+├────────────────────┼────────────┼───────────────────┤
+│ deployment.yaml    │ kubernetes │         1         │
+├────────────────────┼────────────┼───────────────────┤
+│ namespace.yaml     │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ networkpolicy.yaml │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ service.yaml       │ kubernetes │         0         │
+└────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+deployment.yaml (kubernetes)
+============================
+Tests: 23 (SUCCESSES: 22, FAILURES: 1)
+Failures: 1 (HIGH: 1, CRITICAL: 0)
+
+KSV-0017 (HIGH): Container 'tp-app' of Deployment 'tp-app' should set 'securityContext.privileged' to false
+════════════════════════════════════════
+Privileged containers share namespaces with the host system and do not offer any security. They should be used exclusively for system containers that require high privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0017
+────────────────────────────────────────
+ deployment.yaml:27-68
+────────────────────────────────────────
+  27 ┌         - name: tp-app
+  28 │           # Immutable reference by digest. Updated by the pipeline after build + sign.
+  29 │           image: kind-registry:5000/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+  30 │           imagePullPolicy: Always
+  31 │           ports:
+  32 │             - name: http
+  33 │               containerPort: 8080
+  34 │           securityContext:
+  35 └             runAsNonRoot: true
+  ..   
+────────────────────────────────────────
+
+
+
+T2 PASSED: pipeline stopped at the IaC stage, no image built

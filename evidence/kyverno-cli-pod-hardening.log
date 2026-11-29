@@ -1,0 +1,10 @@
+
+Applying 15 policy rule(s) to 2 resource(s)...
+policy pod-hardening -> resource tp-app/Deployment/tp-app-starter failed:
+1 - autogen-disallow-root validation error: Running as root is forbidden: set runAsNonRoot=true (pod or container level) and a non-zero runAsUser. rule autogen-disallow-root[0] failed at path /spec/template/spec/securityContext/ rule autogen-disallow-root[1] failed at path /spec/template/spec/containers/0/securityContext/runAsUser/
+2 - autogen-disallow-privileged validation error: Privileged containers and privilege escalation are forbidden. rule autogen-disallow-privileged failed at path /spec/template/spec/containers/0/securityContext/privileged/
+3 - autogen-drop-all-capabilities-readonly-fs validation error: Containers must drop ALL capabilities and use a read-only root filesystem. rule autogen-drop-all-capabilities-readonly-fs failed at path /spec/template/spec/containers/0/securityContext/capabilities/
+4 - autogen-disallow-latest-tag validation error: The mutable ':latest' tag is forbidden: use an immutable version or a digest. rule autogen-disallow-latest-tag failed at path /spec/template/spec/containers/0/image/
+5 - autogen-require-image-digest validation error: Images must be referenced by an immutable SHA-256 digest. rule autogen-require-image-digest failed at path /spec/template/spec/containers/0/image/
+
+pass: 5, fail: 5, warn: 0, error: 0, skip: 0 
