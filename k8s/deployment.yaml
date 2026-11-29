@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tp-app
+  namespace: tp-app
+  labels:
+    app: tp-app
 spec:
   replicas: 1
   selector:
@@ -12,22 +15,63 @@ spec:
       labels:
         app: tp-app
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: tp-app
-          image: tp-app:latest
+          # Immutable reference by digest. Updated by the pipeline after build + sign.
+          image: kind-registry:5000/tp-app@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          imagePullPolicy: Always
           ports:
-            - containerPort: 8080
+            - name: http
+              containerPort: 8080
           securityContext:
-            runAsUser: 0
-            privileged: true
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: tp-app
-spec:
-  selector:
-    app: tp-app
-  ports:
-    - port: 80
-      targetPort: 8080
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: secrets
+              mountPath: /etc/tp-app/secrets
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi
+        - name: secrets
+          secret:
+            secretName: tp-app-secrets
+            defaultMode: 0400

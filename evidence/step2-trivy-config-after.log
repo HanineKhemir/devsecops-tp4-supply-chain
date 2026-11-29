@@ -1,0 +1,21 @@
+2026-11-29T11:19:52+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T11:19:52+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-11-29T11:19:53+01:00	INFO	Detected config files	num=4
+
+Report Summary
+
+┌────────────────────┬────────────┬───────────────────┐
+│       Target       │    Type    │ Misconfigurations │
+├────────────────────┼────────────┼───────────────────┤
+│ deployment.yaml    │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ namespace.yaml     │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ networkpolicy.yaml │ kubernetes │         0         │
+├────────────────────┼────────────┼───────────────────┤
+│ service.yaml       │ kubernetes │         0         │
+└────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+

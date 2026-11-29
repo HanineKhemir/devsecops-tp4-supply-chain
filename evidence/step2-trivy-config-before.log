@@ -1,0 +1,77 @@
+2026-11-29T11:18:14+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-29T11:18:15+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-11-29T11:18:16+01:00	INFO	Detected config files	num=1
+
+Report Summary
+
+┌─────────────────┬────────────┬───────────────────┐
+│     Target      │    Type    │ Misconfigurations │
+├─────────────────┼────────────┼───────────────────┤
+│ deployment.yaml │ kubernetes │         3         │
+└─────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+deployment.yaml (kubernetes)
+============================
+Tests: 26 (SUCCESSES: 23, FAILURES: 3)
+Failures: 3 (HIGH: 3, CRITICAL: 0)
+
+KSV-0014 (HIGH): Container 'tp-app' of Deployment 'tp-app' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ deployment.yaml:16-22
+────────────────────────────────────────
+  16 ┌         - name: tp-app
+  17 │           image: tp-app:latest
+  18 │           ports:
+  19 │             - containerPort: 8080
+  20 │           securityContext:
+  21 │             runAsUser: 0
+  22 └             privileged: true
+────────────────────────────────────────
+
+
+KSV-0017 (HIGH): Container 'tp-app' of Deployment 'tp-app' should set 'securityContext.privileged' to false
+════════════════════════════════════════
+Privileged containers share namespaces with the host system and do not offer any security. They should be used exclusively for system containers that require high privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0017
+────────────────────────────────────────
+ deployment.yaml:16-22
+────────────────────────────────────────
+  16 ┌         - name: tp-app
+  17 │           image: tp-app:latest
+  18 │           ports:
+  19 │             - containerPort: 8080
+  20 │           securityContext:
+  21 │             runAsUser: 0
+  22 └             privileged: true
+────────────────────────────────────────
+
+
+KSV-0118 (HIGH): deployment tp-app in default namespace is using the default security context, which allows root privileges
+════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+────────────────────────────────────────
+ deployment.yaml:14-22
+────────────────────────────────────────
+  14 ┌     spec:
+  15 │       containers:
+  16 │         - name: tp-app
+  17 │           image: tp-app:latest
+  18 │           ports:
+  19 │             - containerPort: 8080
+  20 │           securityContext:
+  21 │             runAsUser: 0
+  22 └             privileged: true
+────────────────────────────────────────
+
+
