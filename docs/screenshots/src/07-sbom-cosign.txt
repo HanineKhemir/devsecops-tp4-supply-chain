@@ -1,0 +1,33 @@
+$ syft localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430 -q -o table | head -12
+NAME                             VERSION                TYPE    
+blinker                          1.9.0                  python  
+ca-certificates-bundle           20261020-r1            apk     
+click                            8.5.1                  python  
+flask                            3.1.3                  python  
+gdbm                             1.26-r10               apk     
+glibc-2.44                       2.44-r30               apk     
+glibc-2.44-locale-posix          2.44-r30               apk     
+gunicorn                         27.0.1                 python  
+itsdangerous                     2.2.0                  python  
+jinja2                           3.1.6                  python  
+ld-linux-2.44                    2.44-r30               apk     
+
+[...]
+
+$ cosign tree --allow-http-registry localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+📦 Supply Chain Security Related artifacts for an image: localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+└── 💾 Attestations for an image tag: localhost:5001/tp-app:sha256-ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430.att
+   ├── 🍒 sha256:75327d061fc02daec958d38b16799dd48107f6d91cd415dc4dca1daad2debc41
+   ├── 🍒 sha256:0bc0d540c1a2bd092d2337e48ec7824cac4bf9c4dfe93f52b6dfe92a166f45fa
+   └── 🍒 sha256:f63cc55c846b0da3a05bd9e311335fa12816a49537c2b78ee04ac81675ea287a
+└── 🔐 Signatures for an image tag: localhost:5001/tp-app:sha256-ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430.sig
+   └── 🍒 sha256:6075a9d513d96f20cbe836371293dbe423005745ce76a875b04a9811125598f5
+
+$ cosign verify --key cosign.pub --insecure-ignore-tlog --allow-http-registry localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430 | jq -r '.[0].critical.image["docker-manifest-digest"]'
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the signature.
+Verification for localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The signatures were verified against the specified public key
+sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+

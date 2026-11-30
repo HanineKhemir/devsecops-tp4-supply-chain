@@ -1,0 +1,23 @@
+$ gitleaks git . --redact -v          # depot de depart
+Finding:     AWS_SECRET_ACCESS_KEY = "REDACTED"
+Secret:      REDACTED
+RuleID:      generic-api-key
+File:        app/config.py
+Commit:      47448540cd7f57463932868a63ecb927caa0ad3a
+Finding:     ...WS_ACCESS_KEY_ID = "REDACTED
+Secret:      REDACTED
+RuleID:      aws-access-token
+File:        app/config.py
+Commit:      47448540cd7f57463932868a63ecb927caa0ad3a
+Finding:     PAYMENT_API_KEY = "REDACTED"
+Secret:      REDACTED
+RuleID:      stripe-access-token
+File:        app/config.py
+Commit:      47448540cd7f57463932868a63ecb927caa0ad3a
+11:16AM WRN leaks found: 3
+
+$ git filter-repo --replace-text replacements.txt
+Completely finished after 0.16 seconds.
+
+$ gitleaks git . --redact
+11:16AM INF no leaks found

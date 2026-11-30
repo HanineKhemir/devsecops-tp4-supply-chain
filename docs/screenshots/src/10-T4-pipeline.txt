@@ -1,0 +1,21 @@
+==> [11:37:19] 1/9 secret-scan: gitleaks on the full git history + working tree
+11:37AM INF no leaks found
+11:37AM INF no leaks found
+==> [11:37:20] 2/9 iac-scan: trivy config + checkov (fail on HIGH/CRITICAL)
+Passed checks: 89, Failed checks: 0, Skipped checks: 0
+pass: 5, fail: 0, warn: 0, error: 0, skip: 0 
+==> [11:37:29] 3/9 sast: bandit
+==> [11:37:29] 4/9 sca: pip-audit + trivy fs
+==> [11:37:43] 5/9 build image
+==> [11:37:44] 6/9 image-scan: trivy image (fail on fixable HIGH/CRITICAL)
+==> [11:37:45] 7/9 push + SBOM (syft, CycloneDX)
+digest: sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+SBOM components: 1904
+==> [11:37:49] 8/9 sign image + attach SBOM attestation (cosign)
+local verify: OK
+==> [11:37:51] 9/9 deploy to kind (Kyverno admission decides)
+deployment "tp-app" successfully rolled out
+tp-app-574f95f5f8-l7fb6   1/1     Running   0          6s    10.244.0.11   tp-supplychain-control-plane   <none>           <none>
+{"kind-registry:5000/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430":"pass"}
+{"status":"ok"}
+T4 PASSED

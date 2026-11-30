@@ -1,0 +1,23 @@
+$ head -12 secrets/tp-app-secret.enc.yaml | cut -c1-110
+apiVersion: v1
+kind: Secret
+metadata:
+    name: tp-app-secrets
+    namespace: tp-app
+type: Opaque
+stringData:
+    PAYMENT_API_KEY: ENC[AES256_GCM,data:ZRFMqf7nsao2VDwL9i920e0nT7UEWmtvJYx6DQcBviJ4LK878CK+XbV6/6lkxGM6,iv:J
+    AWS_ACCESS_KEY_ID: ENC[AES256_GCM,data:v/sarCVgXFKCEKTl3cUDEktzsv5yZ3VSkIcToQ==,iv:/8cBSlY05/+JmXR1zAFIouX
+    AWS_SECRET_ACCESS_KEY: ENC[AES256_GCM,data:VxI7/21nGjZdO4ssC1ViPyOtMv24Ec/CsoW9CT/7gM1IXHtaWflkIaKjQNJxSR/
+sops:
+    age:
+
+$ sops decrypt secrets/tp-app-secret.enc.yaml | sed -E 's/^(    [A-Z_]+: ).*/\1**** (masque)/' | tail -4
+stringData:
+    PAYMENT_API_KEY: **** (masque)
+    AWS_ACCESS_KEY_ID: **** (masque)
+    AWS_SECRET_ACCESS_KEY: **** (masque)
+
+$ grep entry .pre-commit-config.yaml
+        entry: gitleaks git --pre-commit --staged --redact --verbose --config .gitleaks.toml
+

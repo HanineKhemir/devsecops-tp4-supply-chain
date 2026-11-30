@@ -4,9 +4,9 @@ Application web (API REST Flask + front statique) livrée par une chaîne Zero-T
 aucun artefact ne s'exécute sur le cluster s'il n'a pas été produit, analysé et signé
 par le pipeline.
 
-La synthèse technique (vulnérabilités corrigées, chaîne cryptographique) est dans
-[`docs/SYNTHESE.md`](docs/SYNTHESE.md). Les preuves d'exécution sont dans
-[`evidence/`](evidence/).
+Le compte rendu (vulnérabilités corrigées, chaîne cryptographique, scénarios T1 à T4)
+est dans [`RAPPORT.md`](RAPPORT.md) et [`RAPPORT.pdf`](RAPPORT.pdf). Les preuves
+d'exécution sont dans [`evidence/`](evidence/).
 
 ## Arborescence
 
@@ -24,6 +24,7 @@ La synthèse technique (vulnérabilités corrigées, chaîne cryptographique) es
 | `scripts/ci-local.sh` | Rejeu local du pipeline, avec les mêmes gates bloquantes |
 | `scripts/tests/T1..T4-*.sh` | Scénarios de validation |
 | `scripts/defectdojo-import.sh` | Bonus : import des rapports dans DefectDojo |
+| `scripts/capture-terminals.sh`, `scripts/render_terminals.py`, `scripts/build_pdf.py` | Figures et rendu PDF du rapport |
 
 ## Prérequis (macOS ou Linux)
 

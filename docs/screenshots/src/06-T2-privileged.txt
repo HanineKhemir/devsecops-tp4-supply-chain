@@ -1,0 +1,11 @@
+### diff applied to the manifest
+-            privileged: false
++            privileged: true
+### pipeline run
+==> [11:29:36] 1/9 secret-scan: gitleaks on the full git history + working tree
+==> [11:29:36] 2/9 iac-scan: trivy config + checkov (fail on HIGH/CRITICAL)
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+Failures: 1 (HIGH: 1, CRITICAL: 0)
+KSV-0017 (HIGH): Container 'tp-app' of Deployment 'tp-app' should set 'securityContext.privileged' to false
+T2 PASSED: pipeline stopped at the IaC stage, no image built
