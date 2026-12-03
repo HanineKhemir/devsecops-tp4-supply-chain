@@ -62,6 +62,10 @@ Deux trous restent après les TP1 à TP3 :
 
 Trivy et Checkov lisent les fichiers Kubernetes et listent les erreurs de sécurité. Au départ : **3 problèmes HIGH** et **20 contrôles ratés** sur 89.
 
+<p align="center"><img src="docs/screenshots/03-iac-before.png" width="75%"><br><em>Figure 2a — AVANT, sur le manifeste de départ : Trivy trouve 3 problèmes HIGH, Checkov 20 contrôles ratés.</em></p>
+
+**Ce qu'on voit :** `trivy config` affiche `Failures: 3 (HIGH: 3)` avec les règles KSV-0014, KSV-0017 et KSV-0118. `checkov` affiche `Passed checks: 69, Failed checks: 20` et la liste des contrôles ratés (`CKV_K8S_...`).
+
 Le tableau liste **tous** les problèmes trouvés (règle Trivy `KSV` ou Checkov `CKV`) et leur correction :
 
 | Problème trouvé | Règles | Correction |
@@ -79,7 +83,7 @@ Le tableau liste **tous** les problèmes trouvés (règle Trivy `KSV` ou Checkov
 | Namespace `default` | CKV_K8S_21 | Namespace `tp-app` (PSA `restricted`) |
 | Aucune règle réseau | (audit) | NetworkPolicy : tout bloqué sauf le port 8080 et le DNS |
 
-<p align="center"><img src="docs/screenshots/04-iac-after.png" width="75%"><br><em>Figure 2 — Après : 0 problème HIGH, Checkov 89/89, l'application tourne.</em></p>
+<p align="center"><img src="docs/screenshots/04-iac-after.png" width="75%"><br><em>Figure 2b — APRÈS les corrections : 0 problème HIGH, Checkov 89/89, l'application tourne.</em></p>
 
 **Ce qu'on voit :**
 
