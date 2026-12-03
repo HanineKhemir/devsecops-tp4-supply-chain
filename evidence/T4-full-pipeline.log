@@ -1,16 +1,5 @@
-deployment.apps "tp-app" deleted from tp-app namespace
 
-[1;34m==> [11:37:19] 1/9 secret-scan: gitleaks on the full git history + working tree[0m
-
-    ○
-    │╲
-    │ ○
-    ○ ░
-    ░    gitleaks
-
-[90m11:37AM[0m [32mINF[0m [1m6 commits scanned.[0m
-[90m11:37AM[0m [32mINF[0m [1mscanned ~106919 bytes (106.92 KB) in 347ms[0m
-[90m11:37AM[0m [32mINF[0m [1mno leaks found[0m
+==> [13:14:19] 1/9 secret-scan: gitleaks on the full git history + working tree
 
     ○
     │╲
@@ -18,14 +7,24 @@ deployment.apps "tp-app" deleted from tp-app namespace
     ○ ░
     ░    gitleaks
 
-[90m11:37AM[0m [32mINF[0m [1m0 commits scanned.[0m
-[90m11:37AM[0m [32mINF[0m [1mscanned ~3324 bytes (3.32 KB) in 126ms[0m
-[90m11:37AM[0m [32mINF[0m [1mno leaks found[0m
+1:14PM INF 9 commits scanned.
+1:14PM INF scanned ~632606 bytes (632.61 KB) in 147ms
+1:14PM INF no leaks found
 
-[1;34m==> [11:37:20] 2/9 iac-scan: trivy config + checkov (fail on HIGH/CRITICAL)[0m
-2026-11-29T11:37:21+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
-2026-11-29T11:37:21+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
-2026-11-29T11:37:22+01:00	INFO	Detected config files	num=4
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+1:14PM INF 0 commits scanned.
+1:14PM INF scanned ~233 bytes (233 bytes) in 38.1ms
+1:14PM INF no leaks found
+
+==> [13:14:20] 2/9 iac-scan: trivy config + checkov (fail on HIGH/CRITICAL)
+2026-12-03T13:14:20+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-03T13:14:20+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-12-03T13:14:21+01:00	INFO	Detected config files	num=4
 
 Report Summary
 
@@ -44,9 +43,15 @@ Legend:
 - '-': Not scanned
 - '0': Clean (no security findings detected)
 
-2026-11-29T11:37:22+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
-2026-11-29T11:37:22+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
-2026-11-29T11:37:23+01:00	INFO	Detected config files	num=1
+
+📣 Notices:
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+2026-12-03T13:14:21+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-03T13:14:21+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-12-03T13:14:22+01:00	INFO	Detected config files	num=1
 
 Report Summary
 
@@ -59,9 +64,21 @@ Legend:
 - '-': Not scanned
 - '0': Clean (no security findings detected)
 
-2026-11-29T11:37:23+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
-2026-11-29T11:37:23+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
-2026-11-29T11:37:23+01:00	INFO	Detected config files	num=4
+
+📣 Notices:
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+2026-12-03T13:14:22+01:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-03T13:14:22+01:00	INFO	[checks-client] Using existing checks from cache	path="/Users/Welcom/Library/Caches/trivy/policy/content"
+2026-12-03T13:14:22+01:00	INFO	Detected config files	num=4
+
+📣 Notices:
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
 kubernetes scan results:
 
 Passed checks: 89, Failed checks: 0, Skipped checks: 0
@@ -73,19 +90,19 @@ Applying 15 policy rule(s) to 1 resource(s)...
 
 pass: 5, fail: 0, warn: 0, error: 0, skip: 0 
 
-[1;34m==> [11:37:29] 3/9 sast: bandit[0m
+==> [13:14:28] 3/9 sast: bandit
 [main]	INFO	profile include tests: None
 [main]	INFO	profile exclude tests: None
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [json]	INFO	JSON output written to file: reports/bandit.json
 
-[1;34m==> [11:37:29] 4/9 sca: pip-audit + trivy fs[0m
+==> [13:14:28] 4/9 sca: pip-audit + trivy fs
 No known vulnerabilities found
 No known vulnerabilities found
-2026-11-29T11:37:43+01:00	INFO	[vuln] Vulnerability scanning is enabled
-2026-11-29T11:37:43+01:00	INFO	Number of language-specific files	num=1
-2026-11-29T11:37:43+01:00	INFO	[pip] Detecting vulnerabilities...
+2026-12-03T13:14:39+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-03T13:14:39+01:00	INFO	Number of language-specific files	num=1
+2026-12-03T13:14:39+01:00	INFO	[pip] Detecting vulnerabilities...
 
 Report Summary
 
@@ -99,7 +116,7 @@ Legend:
 - '0': Clean (no security findings detected)
 
 
-[1;34m==> [11:37:43] 5/9 build image[0m
+==> [13:14:39] 5/9 build image
 #0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
@@ -107,79 +124,462 @@ Legend:
 #1 DONE 0.0s
 
 #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#2 DONE 0.3s
+#2 DONE 0.0s
 
-#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 docker-image://docker.io/docker/dockerfile:1
 #3 CACHED
 
-#4 [internal] load metadata for cgr.dev/chainguard/python:latest-dev@sha256:a940d25c3807f523fc5b9bd6e9af0b95f04483d60c7434cd365cdb6fece39cd5
-#4 DONE 0.0s
+#4 [internal] load metadata for cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#4 ...
 
-#5 [internal] load metadata for cgr.dev/chainguard/python:latest@sha256:f166d50e3c50e03e7648641203735fabb68d9f762e6739a15d4e2bde4ae2f24f
-#5 DONE 0.0s
+#5 [internal] load metadata for cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#5 DONE 3.0s
+
+#4 [internal] load metadata for cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#4 DONE 3.0s
 
 #6 [internal] load .dockerignore
 #6 transferring context: 65B done
 #6 DONE 0.0s
 
-#7 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:a940d25c3807f523fc5b9bd6e9af0b95f04483d60c7434cd365cdb6fece39cd5
+#7 [internal] load build context
+#7 transferring context: 198B done
 #7 DONE 0.0s
 
-#8 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:f166d50e3c50e03e7648641203735fabb68d9f762e6739a15d4e2bde4ae2f24f
-#8 DONE 0.0s
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 resolve cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc 0.0s done
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 0B / 14.85MB 0.1s
+#8 sha256:772bcb7b79ff34d348a8c832a47e4081fafe0cce25cbb04ae7fdcfac9c216c62 2.51kB / 2.51kB done
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 0B / 17.26MB 0.1s
+#8 sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc 1.12kB / 1.12kB done
+#8 sha256:388f502d91cd1779042224346c36f3e38ea6de85601c19a27800d9d9fb2d0e93 2.82kB / 2.82kB done
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 0B / 14.29MB 0.1s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 1.05MB / 14.85MB 3.1s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 1.05MB / 17.26MB 4.3s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 2.10MB / 14.85MB 4.7s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 0B / 14.29MB 5.2s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 3.15MB / 14.85MB 6.1s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 1.05MB / 14.29MB 6.8s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 4.19MB / 14.85MB 7.7s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 2.10MB / 17.26MB 7.8s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 5.24MB / 14.85MB 10.0s
+#8 ...
 
-#9 [internal] load build context
-#9 transferring context: 198B done
-#9 DONE 0.0s
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 resolve cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d 0.0s done
+#9 sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d 1.12kB / 1.12kB done
+#9 sha256:cfb227eb174d77d8e48e02cb8b84036b62eeba646e8842883b323ea4cb8126aa 2.50kB / 2.50kB done
+#9 sha256:f98fa2cebf478927fc48e26ef9e8496fb0dd3b5d1fdd61371ca1ea9fd6607993 2.82kB / 2.82kB done
+#9 ...
 
-#10 [build 2/5] WORKDIR /app
-#10 CACHED
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 2.10MB / 14.29MB 11.6s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 2.10MB / 17.26MB 12.9s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 5.24MB / 14.85MB 15.0s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 2.10MB / 14.29MB 16.7s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 3.15MB / 17.26MB 17.8s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 5.24MB / 14.85MB 20.2s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 2.10MB / 14.29MB 21.9s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 3.15MB / 17.26MB 22.9s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 3.15MB / 14.29MB 24.0s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 5.24MB / 14.85MB 25.2s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 6.29MB / 14.85MB 25.4s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 3.15MB / 17.26MB 28.0s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 3.15MB / 14.29MB 29.0s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 4.19MB / 17.26MB 29.4s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 6.29MB / 14.85MB 30.5s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 3.15MB / 14.29MB 34.0s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 4.19MB / 17.26MB 34.4s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 6.29MB / 14.85MB 35.6s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 4.19MB / 14.29MB 38.2s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 5.24MB / 17.26MB 38.5s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 7.34MB / 14.85MB 40.6s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 4.19MB / 14.29MB 43.2s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 5.24MB / 17.26MB 43.6s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 7.34MB / 14.85MB 45.6s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 4.19MB / 14.29MB 48.3s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 5.24MB / 14.29MB 48.5s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 5.24MB / 17.26MB 48.7s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 6.29MB / 17.26MB 48.9s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 8.39MB / 14.85MB 50.3s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 6.29MB / 14.29MB 51.9s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 7.34MB / 17.26MB 52.6s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 9.44MB / 14.85MB 54.0s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 7.34MB / 14.29MB 55.0s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 8.39MB / 17.26MB 55.5s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 10.49MB / 14.85MB 55.9s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 8.39MB / 14.29MB 56.4s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 9.44MB / 17.26MB 56.6s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 11.53MB / 14.85MB 57.3s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 9.44MB / 14.29MB 58.4s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 10.49MB / 17.26MB 59.1s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 10.49MB / 14.29MB 59.9s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 12.58MB / 14.85MB 60.1s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 11.53MB / 17.26MB 60.6s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 11.53MB / 14.29MB 61.3s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 13.63MB / 14.85MB 63.5s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 12.58MB / 14.29MB 64.8s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 12.58MB / 17.26MB 65.3s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 14.68MB / 14.85MB 67.0s
+#8 sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 14.85MB / 14.85MB 67.2s done
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 0B / 19.05MB 67.4s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 13.63MB / 14.29MB 67.7s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 13.63MB / 17.26MB 69.4s
+#8 sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 14.29MB / 14.29MB 69.7s done
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 0B / 9.63MB 69.7s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 14.68MB / 17.26MB 70.3s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 1.05MB / 19.05MB 70.5s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 15.73MB / 17.26MB 71.1s
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 16.78MB / 17.26MB 71.6s
+#8 extracting sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b
+#8 sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 17.26MB / 17.26MB 71.9s done
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 0B / 6.27MB 72.0s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 1.05MB / 9.63MB 72.5s
+#8 extracting sha256:3c46422b8f665ee94ec3e85eb01fc4bd9de81ad570b5e9c9967ffb1191eb489b 0.6s done
+#8 extracting sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 2.10MB / 19.05MB 72.7s
+#8 extracting sha256:e5a052c11d4ad3691b26bd9464de7d764fa43e58f43622fe9a352dfa31a7f5fd 1.1s done
+#8 extracting sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25
+#8 extracting sha256:7ce6fc68e2f73f5ed26613e619e507fd2ddd86e5a1913303561c340ac845ee25 0.5s done
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 0B / 6.27MB 77.1s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 1.05MB / 6.27MB 77.3s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 1.05MB / 9.63MB 77.5s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 2.10MB / 19.05MB 77.7s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 3.15MB / 19.05MB 82.2s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 1.05MB / 6.27MB 82.3s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 1.05MB / 9.63MB 82.5s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 2.10MB / 9.63MB 82.8s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 2.10MB / 6.27MB 83.0s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 3.15MB / 19.05MB 87.4s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 2.10MB / 9.63MB 87.9s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 2.10MB / 6.27MB 88.1s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 3.15MB / 19.05MB 92.5s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 4.19MB / 19.05MB 92.7s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 2.10MB / 9.63MB 93.1s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 2.10MB / 6.27MB 93.2s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 3.15MB / 9.63MB 94.4s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 3.15MB / 6.27MB 95.1s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 4.19MB / 19.05MB 97.7s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 3.15MB / 9.63MB 99.4s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 3.15MB / 6.27MB 100.1s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 4.19MB / 19.05MB 102.8s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 3.15MB / 9.63MB 104.4s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 3.15MB / 6.27MB 105.1s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 5.24MB / 19.05MB 105.7s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 4.19MB / 6.27MB 106.9s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 4.19MB / 9.63MB 109.3s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 5.24MB / 19.05MB 110.7s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 4.19MB / 6.27MB 112.0s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 4.19MB / 9.63MB 114.4s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 5.24MB / 19.05MB 115.7s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 4.19MB / 6.27MB 117.0s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 5.24MB / 9.63MB 118.5s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 6.29MB / 19.05MB 118.7s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 5.24MB / 6.27MB 121.2s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 5.24MB / 9.63MB 123.5s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 6.29MB / 19.05MB 123.7s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 5.24MB / 6.27MB 126.4s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 6.29MB / 9.63MB 128.1s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 6.29MB / 19.05MB 128.8s
+#8 sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 6.27MB / 6.27MB 129.7s done
+#8 sha256:6e49b9bbcd29d0dba8a8d8052ddcf3566dd3ad9d5c48ae441d6fa34fcfc49dff 0B / 2.04MB 129.8s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 7.34MB / 19.05MB 130.1s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 7.34MB / 9.63MB 131.1s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 8.39MB / 9.63MB 132.9s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 8.39MB / 19.05MB 133.2s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 9.44MB / 9.63MB 134.3s
+#8 sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 9.63MB / 9.63MB 134.7s done
+#8 sha256:6e49b9bbcd29d0dba8a8d8052ddcf3566dd3ad9d5c48ae441d6fa34fcfc49dff 0B / 2.04MB 134.8s
+#8 sha256:fe47dbb9e651153ad53c945dbafc009cabccbaa3a7e40fbe59e217a092b3114e 0B / 2.09MB 134.8s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 9.44MB / 19.05MB 135.9s
+#8 sha256:6e49b9bbcd29d0dba8a8d8052ddcf3566dd3ad9d5c48ae441d6fa34fcfc49dff 1.05MB / 2.04MB 138.8s
+#8 sha256:fe47dbb9e651153ad53c945dbafc009cabccbaa3a7e40fbe59e217a092b3114e 0B / 2.09MB 139.9s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 9.44MB / 19.05MB 141.1s
+#8 sha256:fe47dbb9e651153ad53c945dbafc009cabccbaa3a7e40fbe59e217a092b3114e 1.05MB / 2.09MB 142.4s
+#8 sha256:6e49b9bbcd29d0dba8a8d8052ddcf3566dd3ad9d5c48ae441d6fa34fcfc49dff 1.05MB / 2.04MB 143.8s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 10.49MB / 19.05MB 144.9s
+#8 sha256:6e49b9bbcd29d0dba8a8d8052ddcf3566dd3ad9d5c48ae441d6fa34fcfc49dff 2.04MB / 2.04MB 145.5s done
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 0B / 17.39MB 145.6s
+#8 sha256:fe47dbb9e651153ad53c945dbafc009cabccbaa3a7e40fbe59e217a092b3114e 1.05MB / 2.09MB 147.5s
+#8 sha256:fe47dbb9e651153ad53c945dbafc009cabccbaa3a7e40fbe59e217a092b3114e 2.09MB / 2.09MB 149.1s done
+#8 sha256:83277c425027ffdea6c4e4d655647f978125de11d866cdb3c2e4575baf09d8bd 0B / 245.66kB 149.2s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 10.49MB / 19.05MB 150.1s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 0B / 17.39MB 150.8s
+#8 sha256:83277c425027ffdea6c4e4d655647f978125de11d866cdb3c2e4575baf09d8bd 245.66kB / 245.66kB 151.8s done
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 11.53MB / 19.05MB 152.6s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 1.05MB / 17.39MB 155.9s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 11.53MB / 19.05MB 157.8s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 1.05MB / 17.39MB 161.0s
+#8 ...
 
-#11 [build 5/5] RUN pip install --no-cache-dir --require-virtualenv -r requirements.txt  && pip uninstall -y pip  # pip (and its vendored setuptools) is not needed at runtime
-#11 CACHED
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:00d02490c17bf41c4157e75a618241c61fba06a457f9a90c10a7d0ee55096906 1.05MB / 2.66MB 161.9s
+#9 ...
 
-#12 [stage-1 4/5] COPY app/app.py app/config.py ./
-#12 CACHED
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 11.53MB / 19.05MB 162.8s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 12.58MB / 19.05MB 163.9s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 1.05MB / 17.39MB 166.2s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 12.58MB / 19.05MB 169.0s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 1.05MB / 17.39MB 171.3s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 2.10MB / 17.39MB 171.9s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:00d02490c17bf41c4157e75a618241c61fba06a457f9a90c10a7d0ee55096906 1.05MB / 2.66MB 172.1s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 12.58MB / 19.05MB 174.0s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 13.63MB / 19.05MB 174.2s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 3.15MB / 17.39MB 176.3s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 13.63MB / 19.05MB 179.2s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 14.68MB / 19.05MB 181.2s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 3.15MB / 17.39MB 181.3s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:00d02490c17bf41c4157e75a618241c61fba06a457f9a90c10a7d0ee55096906 2.66MB / 2.66MB 176.4s done
+#9 extracting sha256:00d02490c17bf41c4157e75a618241c61fba06a457f9a90c10a7d0ee55096906 0.1s done
+#9 sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 0B / 2.50MB 182.4s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 14.68MB / 19.05MB 186.3s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 3.15MB / 17.39MB 186.4s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 14.68MB / 19.05MB 191.4s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 3.15MB / 17.39MB 191.5s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 0B / 2.50MB 192.6s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 4.19MB / 17.39MB 192.8s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 14.68MB / 19.05MB 196.4s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 4.19MB / 17.39MB 197.8s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 14.68MB / 19.05MB 201.5s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 4.19MB / 17.39MB 202.9s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 0B / 2.50MB 202.9s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 14.68MB / 19.05MB 206.6s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 4.19MB / 17.39MB 207.9s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 14.68MB / 19.05MB 211.7s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 15.73MB / 19.05MB 212.9s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 4.19MB / 17.39MB 213.1s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 1.05MB / 2.50MB 213.2s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 15.73MB / 19.05MB 217.9s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 4.19MB / 17.39MB 218.2s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 15.73MB / 19.05MB 222.9s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 4.19MB / 17.39MB 223.3s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 1.05MB / 2.50MB 223.4s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 15.73MB / 19.05MB 228.0s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 5.24MB / 17.39MB 228.1s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 16.78MB / 19.05MB 230.4s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 5.24MB / 17.39MB 233.2s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 1.05MB / 2.50MB 233.7s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 16.78MB / 19.05MB 235.4s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 6.29MB / 17.39MB 235.4s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 17.83MB / 19.05MB 237.5s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 6.29MB / 17.39MB 240.5s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 18.87MB / 19.05MB 241.8s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 7.34MB / 17.39MB 241.9s
+#8 sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 19.05MB / 19.05MB 242.2s done
+#8 extracting sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67
+#8 extracting sha256:d5e5be2ce9a4365750efdd17c55488763569a5b98e71ffc6b4d1ae9bcc069c67 0.2s done
+#8 extracting sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 0.1s
+#8 extracting sha256:2557d68ae9d6b6c1322fad07d216688ef0b22f7a073eb5488189d931e0b0589a 0.2s done
+#8 extracting sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3
+#8 extracting sha256:84c1a3adb56f86538f622be217fc7c69653a5d713c8dcbb6710dea4a017eccb3 0.6s done
+#8 extracting sha256:6e49b9bbcd29d0dba8a8d8052ddcf3566dd3ad9d5c48ae441d6fa34fcfc49dff 0.1s
+#8 extracting sha256:6e49b9bbcd29d0dba8a8d8052ddcf3566dd3ad9d5c48ae441d6fa34fcfc49dff 0.3s done
+#8 extracting sha256:fe47dbb9e651153ad53c945dbafc009cabccbaa3a7e40fbe59e217a092b3114e
+#8 extracting sha256:fe47dbb9e651153ad53c945dbafc009cabccbaa3a7e40fbe59e217a092b3114e 0.3s done
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 2.50MB / 2.50MB 236.8s done
+#9 extracting sha256:c764bd51a4307f0e7a225a5e726e1b4eb0c396484044cf54d8359edd78e9d47a 0.1s done
+#9 sha256:fedfa71cd6f003fd9583f862297a72b3145ae1b11ef0c061e739235edd2b1be6 1.05MB / 1.24MB 244.0s
+#9 sha256:b4a6679070867362b279ccec86c9a88f5c1d38d6eadc764cbc2f85fe529628e2 0B / 694.85kB 244.0s
+#9 sha256:fedfa71cd6f003fd9583f862297a72b3145ae1b11ef0c061e739235edd2b1be6 1.24MB / 1.24MB 244.1s done
+#9 extracting sha256:fedfa71cd6f003fd9583f862297a72b3145ae1b11ef0c061e739235edd2b1be6 0.0s done
+#9 sha256:edd05dd182af3861891a15829cc0b2da5218a56e8b4513cca213e6a6c5818ee6 0B / 1.93MB 244.1s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 7.34MB / 17.39MB 247.0s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 8.39MB / 17.39MB 247.4s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:b4a6679070867362b279ccec86c9a88f5c1d38d6eadc764cbc2f85fe529628e2 694.85kB / 694.85kB 250.3s done
+#9 sha256:edd05dd182af3861891a15829cc0b2da5218a56e8b4513cca213e6a6c5818ee6 0B / 1.93MB 251.6s
+#9 extracting sha256:b4a6679070867362b279ccec86c9a88f5c1d38d6eadc764cbc2f85fe529628e2 0.1s done
+#9 sha256:bdd018e55ba65aabba8209b63508e53ba894b78e2d7c946d49c642b948a92f81 0B / 938.78kB 251.6s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 8.39MB / 17.39MB 252.4s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 9.44MB / 17.39MB 253.3s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 9.44MB / 17.39MB 258.4s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:edd05dd182af3861891a15829cc0b2da5218a56e8b4513cca213e6a6c5818ee6 1.05MB / 1.93MB 259.3s
+#9 sha256:bdd018e55ba65aabba8209b63508e53ba894b78e2d7c946d49c642b948a92f81 0B / 938.78kB 259.3s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 10.49MB / 17.39MB 259.8s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 10.49MB / 17.39MB 264.8s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 11.53MB / 17.39MB 266.5s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:edd05dd182af3861891a15829cc0b2da5218a56e8b4513cca213e6a6c5818ee6 1.93MB / 1.93MB 259.6s done
+#9 sha256:bdd018e55ba65aabba8209b63508e53ba894b78e2d7c946d49c642b948a92f81 938.78kB / 938.78kB 259.5s done
+#9 sha256:a699bff2f86afad50708d2152f1246edd406414cfc0429aea764f8c42568d7d1 372.20kB / 372.20kB 264.2s done
+#9 extracting sha256:edd05dd182af3861891a15829cc0b2da5218a56e8b4513cca213e6a6c5818ee6 0.0s done
+#9 extracting sha256:bdd018e55ba65aabba8209b63508e53ba894b78e2d7c946d49c642b948a92f81 0.0s done
+#9 sha256:e2fc89ff34a0c6c5be2d5d00fa7967260f682b1f5328ee9f26fc6e3abce5f750 523.35kB / 523.35kB 266.6s done
+#9 extracting sha256:a699bff2f86afad50708d2152f1246edd406414cfc0429aea764f8c42568d7d1 0.0s done
+#9 sha256:9ed8c9f0b6978cdac3d61dbd4140506b1ed0efd09c184eb5fe758abf325cade8 0B / 1.91MB 266.9s
+#9 extracting sha256:e2fc89ff34a0c6c5be2d5d00fa7967260f682b1f5328ee9f26fc6e3abce5f750 0.0s done
+#9 sha256:718e8675a555647c785b8c745fd71df07ca033ec507a098d5dedba7309b2f79a 0B / 65.85kB 266.9s
+#9 sha256:718e8675a555647c785b8c745fd71df07ca033ec507a098d5dedba7309b2f79a 65.85kB / 65.85kB 268.7s done
+#9 sha256:9ed8c9f0b6978cdac3d61dbd4140506b1ed0efd09c184eb5fe758abf325cade8 0B / 1.91MB 272.0s
+#9 sha256:9ed8c9f0b6978cdac3d61dbd4140506b1ed0efd09c184eb5fe758abf325cade8 1.05MB / 1.91MB 274.8s
+#9 ...
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 12.58MB / 17.39MB 277.0s
+#8 ...
+
+#9 [stage-1 1/5] FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d
+#9 sha256:9ed8c9f0b6978cdac3d61dbd4140506b1ed0efd09c184eb5fe758abf325cade8 1.05MB / 1.91MB 280.0s
+#9 sha256:9ed8c9f0b6978cdac3d61dbd4140506b1ed0efd09c184eb5fe758abf325cade8 1.91MB / 1.91MB 283.3s done
+#9 extracting sha256:9ed8c9f0b6978cdac3d61dbd4140506b1ed0efd09c184eb5fe758abf325cade8
+#9 extracting sha256:9ed8c9f0b6978cdac3d61dbd4140506b1ed0efd09c184eb5fe758abf325cade8 0.1s done
+#9 extracting sha256:718e8675a555647c785b8c745fd71df07ca033ec507a098d5dedba7309b2f79a
+#9 extracting sha256:718e8675a555647c785b8c745fd71df07ca033ec507a098d5dedba7309b2f79a done
+#9 DONE 283.8s
+
+#10 [stage-1 2/5] WORKDIR /app
+#10 DONE 0.1s
+
+#8 [build 1/5] FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 12.58MB / 17.39MB 284.0s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 13.63MB / 17.39MB 285.4s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 14.68MB / 17.39MB 290.3s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 15.73MB / 17.39MB 293.3s
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 16.78MB / 17.39MB 294.3s
+#8 extracting sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037
+#8 sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 17.39MB / 17.39MB 294.8s done
+#8 extracting sha256:c11d09a3f2290254385362f58affaa0c826c27dc36255c1d1ea25fad0fb0b037 0.6s done
+#8 extracting sha256:83277c425027ffdea6c4e4d655647f978125de11d866cdb3c2e4575baf09d8bd
+#8 extracting sha256:83277c425027ffdea6c4e4d655647f978125de11d866cdb3c2e4575baf09d8bd 0.2s done
+#8 DONE 296.1s
+
+#11 [build 2/5] WORKDIR /app
+#11 DONE 0.2s
+
+#12 [build 3/5] RUN python -m venv /app/venv
+#12 DONE 2.3s
 
 #13 [build 4/5] COPY app/requirements.txt .
-#13 CACHED
+#13 DONE 0.0s
 
-#14 [stage-1 3/5] COPY --from=build /app/venv /app/venv
-#14 CACHED
+#14 [build 5/5] RUN pip install --no-cache-dir --require-virtualenv -r requirements.txt  && pip uninstall -y pip  # pip (and its vendored setuptools) is not needed at runtime
+#14 1.754 Collecting blinker==1.9.0 (from -r requirements.txt (line 1))
+#14 2.625   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#14 2.925 Collecting click==8.5.1 (from -r requirements.txt (line 2))
+#14 3.207   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#14 3.445 Collecting Flask==3.1.3 (from -r requirements.txt (line 3))
+#14 3.561   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#14 3.765 Collecting gunicorn==27.0.1 (from -r requirements.txt (line 4))
+#14 3.871   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+#14 4.020 Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 5))
+#14 4.104   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#14 4.233 Collecting Jinja2==3.1.6 (from -r requirements.txt (line 6))
+#14 4.294   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#14 4.647 Collecting MarkupSafe==3.0.4 (from -r requirements.txt (line 7))
+#14 4.748   Downloading markupsafe-3.0.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#14 4.935 Collecting Werkzeug==3.1.9 (from -r requirements.txt (line 8))
+#14 5.101   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#14 5.224 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#14 5.360 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#14 5.710 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#14 5.931 Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+#14 6.465 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#14 6.670 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#14 6.978 Downloading markupsafe-3.0.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#14 7.197 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#14 7.748 Installing collected packages: MarkupSafe, itsdangerous, gunicorn, click, blinker, Werkzeug, Jinja2, Flask
+#14 8.341 
+#14 8.343 Successfully installed Flask-3.1.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 gunicorn-27.0.1 itsdangerous-2.2.0
+#14 8.698 Found existing installation: pip 26.3
+#14 8.734 Uninstalling pip-26.3:
+#14 8.991   Successfully uninstalled pip-26.3
+#14 DONE 9.1s
 
-#15 [stage-1 2/5] WORKDIR /app
-#15 CACHED
+#15 [stage-1 3/5] COPY --from=build /app/venv /app/venv
+#15 DONE 0.1s
 
-#16 [build 3/5] RUN python -m venv /app/venv
-#16 CACHED
+#16 [stage-1 4/5] COPY app/app.py app/config.py ./
+#16 DONE 0.0s
 
 #17 [stage-1 5/5] COPY app/static ./static
-#17 CACHED
+#17 DONE 0.0s
 
 #18 exporting to image
-#18 exporting layers done
-#18 writing image sha256:65e3ef83d98dca7a37037decc99b89b8f4254014f2c6344943fedbf4238d6785 done
-#18 naming to localhost:5001/tp-app:476b10c done
-#18 DONE 0.0s
+#18 exporting layers 0.1s done
+#18 writing image sha256:b558eb1f46f2125c5b7c7ab70d879c9e552576eb114a86791eec7d3ab1aa02a4 done
+#18 naming to localhost:5001/tp-app:b70283f done
+#18 DONE 0.1s
 
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/v419yx28xhavzyfjztxbyos2j
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/9s2xm70ke99t8bh35teacpof3
 
-[1;34m==> [11:37:44] 6/9 image-scan: trivy image (fail on fixable HIGH/CRITICAL)[0m
-2026-11-29T11:37:44+01:00	INFO	[vuln] Vulnerability scanning is enabled
-2026-11-29T11:37:44+01:00	INFO	[secret] Secret scanning is enabled
-2026-11-29T11:37:44+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
-2026-11-29T11:37:44+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
-2026-11-29T11:37:44+01:00	INFO	Detected OS	family="wolfi" version="20230201"
-2026-11-29T11:37:44+01:00	INFO	[wolfi] Detecting vulnerabilities...	pkg_num=30
-2026-11-29T11:37:44+01:00	INFO	Number of language-specific files	num=1
-2026-11-29T11:37:44+01:00	INFO	[python-pkg] Detecting vulnerabilities...
+==> [13:19:51] 6/9 image-scan: trivy image (fail on fixable HIGH/CRITICAL)
+2026-12-03T13:19:52+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-03T13:19:52+01:00	INFO	[secret] Secret scanning is enabled
+2026-12-03T13:19:52+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-03T13:19:52+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-12-03T13:19:54+01:00	INFO	Detected OS	family="wolfi" version="20230201"
+2026-12-03T13:19:54+01:00	INFO	[wolfi] Detecting vulnerabilities...	pkg_num=30
+2026-12-03T13:19:54+01:00	INFO	Number of language-specific files	num=1
+2026-12-03T13:19:54+01:00	INFO	[python-pkg] Detecting vulnerabilities...
 
 Report Summary
 
 ┌─────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
 │                                   Target                                    │    Type    │ Vulnerabilities │ Secrets │
 ├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
-│ localhost:5001/tp-app:476b10c (wolfi 20230201)                              │   wolfi    │        0        │    -    │
+│ localhost:5001/tp-app:b70283f (wolfi 20230201)                              │   wolfi    │        0        │    -    │
 ├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
 │ app/venv/lib/python3.15/site-packages/blinker-1.9.0.dist-info/METADATA      │ python-pkg │        0        │    -    │
 ├─────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
@@ -201,20 +601,26 @@ Legend:
 - '-': Not scanned
 - '0': Clean (no security findings detected)
 
-2026-11-29T11:37:44+01:00	INFO	[vuln] Vulnerability scanning is enabled
-2026-11-29T11:37:44+01:00	INFO	[secret] Secret scanning is enabled
-2026-11-29T11:37:44+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
-2026-11-29T11:37:44+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
-2026-11-29T11:37:45+01:00	INFO	Detected OS	family="wolfi" version="20230201"
-2026-11-29T11:37:45+01:00	INFO	[wolfi] Detecting vulnerabilities...	pkg_num=30
-2026-11-29T11:37:45+01:00	INFO	Number of language-specific files	num=1
-2026-11-29T11:37:45+01:00	INFO	[python-pkg] Detecting vulnerabilities...
 
-[1;34m==> [11:37:45] 7/9 push + SBOM (syft, CycloneDX)[0m
-digest: sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+📣 Notices:
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+2026-12-03T13:19:54+01:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-03T13:19:54+01:00	INFO	[secret] Secret scanning is enabled
+2026-12-03T13:19:54+01:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-03T13:19:54+01:00	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-12-03T13:19:54+01:00	INFO	Detected OS	family="wolfi" version="20230201"
+2026-12-03T13:19:54+01:00	INFO	[wolfi] Detecting vulnerabilities...	pkg_num=30
+2026-12-03T13:19:54+01:00	INFO	Number of language-specific files	num=1
+2026-12-03T13:19:54+01:00	INFO	[python-pkg] Detecting vulnerabilities...
+
+==> [13:19:54] 7/9 push + SBOM (syft, CycloneDX)
+digest: sha256:d0e6a79eff7400bb60074030650fa1b5d59e7e4135ad8279ba43fd9987f050dc
 SBOM components: 1904
 
-[1;34m==> [11:37:49] 8/9 sign image + attach SBOM attestation (cosign)[0m
+==> [13:20:00] 8/9 sign image + attach SBOM attestation (cosign)
 Flag --use-signing-config has been deprecated, an offline signing flag will be added in the future; TUF will continue to provide a signing config by default if one is not provided manually
 Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
 Flag --tlog-upload has been deprecated, prefer using a --signing-config file with no transparency log services
@@ -227,13 +633,13 @@ Using payload from: reports/sbom.cdx.json
 Signing artifact...
 WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the signature.
 
-Verification for localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430 --
+Verification for localhost:5001/tp-app@sha256:d0e6a79eff7400bb60074030650fa1b5d59e7e4135ad8279ba43fd9987f050dc --
 The following checks were performed on each of these signatures:
   - The cosign claims were validated
   - The signatures were verified against the specified public key
 local verify: OK
 
-[1;34m==> [11:37:51] 9/9 deploy to kind (Kyverno admission decides)[0m
+==> [13:20:01] 9/9 deploy to kind (Kyverno admission decides)
 namespace/tp-app unchanged
 secret/tp-app-secrets configured
 namespace/tp-app unchanged
@@ -241,24 +647,21 @@ service/tp-app unchanged
 deployment.apps/tp-app created
 networkpolicy.networking.k8s.io/default-deny-all unchanged
 networkpolicy.networking.k8s.io/tp-app unchanged
-Waiting for deployment "tp-app" rollout to finish: 0 out of 1 new replicas have been updated...
 Waiting for deployment "tp-app" rollout to finish: 0 of 1 updated replicas are available...
 deployment "tp-app" successfully rolled out
 NAME                      READY   STATUS    RESTARTS   AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
-tp-app-574f95f5f8-l7fb6   1/1     Running   0          6s    10.244.0.11   tp-supplychain-control-plane   <none>           <none>
+tp-app-744d595bcc-cbkqb   1/1     Running   0          7s    10.244.0.14   tp-supplychain-control-plane   <none>           <none>
 
 ### Kyverno verdict recorded on the pod
-{"kind-registry:5000/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430":"pass"}
+{"kind-registry:5000/tp-app@sha256:d0e6a79eff7400bb60074030650fa1b5d59e7e4135ad8279ba43fd9987f050dc":"pass"}
 ### SBOM
--rw-r--r--@ 1 Welcom  staff   632523 29 Nov 11:37 reports/sbom.cdx.json
--rw-r--r--@ 1 Welcom  staff  1529495 29 Nov 11:37 reports/sbom.spdx.json
-📦 Supply Chain Security Related artifacts for an image: localhost:5001/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
-└── 💾 Attestations for an image tag: localhost:5001/tp-app:sha256-ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430.att
-   ├── 🍒 sha256:75327d061fc02daec958d38b16799dd48107f6d91cd415dc4dca1daad2debc41
-   ├── 🍒 sha256:0bc0d540c1a2bd092d2337e48ec7824cac4bf9c4dfe93f52b6dfe92a166f45fa
-   └── 🍒 sha256:f63cc55c846b0da3a05bd9e311335fa12816a49537c2b78ee04ac81675ea287a
-└── 🔐 Signatures for an image tag: localhost:5001/tp-app:sha256-ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430.sig
-   └── 🍒 sha256:6075a9d513d96f20cbe836371293dbe423005745ce76a875b04a9811125598f5
+-rw-r--r--@ 1 Welcom  staff   632523  3 Dec 13:20 reports/sbom.cdx.json
+-rw-r--r--@ 1 Welcom  staff  1529495  3 Dec 13:20 reports/sbom.spdx.json
+📦 Supply Chain Security Related artifacts for an image: localhost:5001/tp-app@sha256:d0e6a79eff7400bb60074030650fa1b5d59e7e4135ad8279ba43fd9987f050dc
+└── 💾 Attestations for an image tag: localhost:5001/tp-app:sha256-d0e6a79eff7400bb60074030650fa1b5d59e7e4135ad8279ba43fd9987f050dc.att
+   └── 🍒 sha256:68c2c5325a57a9d9ca0a6deb09659c6266cdd8efe9d7d82aa312163281d4549f
+└── 🔐 Signatures for an image tag: localhost:5001/tp-app:sha256-d0e6a79eff7400bb60074030650fa1b5d59e7e4135ad8279ba43fd9987f050dc.sig
+   └── 🍒 sha256:8c32f068e4466bbff6ba702dbc4ba10e11cc66725ee32dc67fe2b81e89ba670c
 ### application
 {"status":"ok"}
 

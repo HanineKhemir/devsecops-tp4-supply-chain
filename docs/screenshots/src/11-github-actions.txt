@@ -1,17 +1,17 @@
-$ gh run view 46253493289 -R HanineKhemir/devsecops-tp4-supply-chain | sed -n '1,18p'
-✓ main devsecops · 46253493289
-Triggered via push about 1 day ago
+$ gh run view 47105532394 -R HanineKhemir/devsecops-tp4-supply-chain | sed -n '1,18p'
+✓ main devsecops · 47105532394
+Triggered via push about 3 minutes ago
 JOBS
-✓ 1. secret-scan (gitleaks, full history) in 7s (ID 141316798701)
-✓ 2. iac-scan (trivy config + checkov + kyverno cli) in 50s (ID 141316840702)
-✓ 3. sast (bandit) in 8s (ID 141316840735)
-✓ 4. sca (pip-audit + trivy fs) in 39s (ID 141316840763)
-✓ 5. build, image-scan, SBOM, sign, deploy (Kyverno) in 2m31s (ID 141317070022)
-- 6. (bonus) push reports to DefectDojo (ID 141317716311)
+✓ 1. secret-scan (gitleaks, full history) in 6s (ID 144250217763)
+✓ 4. sca (pip-audit + trivy fs) in 36s (ID 144250316026)
+✓ 2. iac-scan (trivy config + checkov + kyverno cli) in 48s (ID 144250316031)
+✓ 3. sast (bandit) in 11s (ID 144250316037)
+✓ 5. build, image-scan, SBOM, sign, deploy (Kyverno) in 2m2s (ID 144250814459)
+- 6. (bonus) push reports to DefectDojo in 0s (ID 144252025602)
 ARTIFACTS
 report-image-sbom
-report-sast
-report-gitleaks
 report-iac
 report-sca
+report-sast
+report-gitleaks
 

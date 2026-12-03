@@ -11,12 +11,12 @@ Passed checks: 89, Failed checks: 0, Skipped checks: 0
 
 $ kubectl -n tp-app get deploy,pod,svc,networkpolicy
 NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/tp-app   1/1     1            1           34h
-NAME                          READY   STATUS    RESTARTS      AGE
-pod/tp-app-574f95f5f8-l7fb6   1/1     Running   3 (30m ago)   34h
+deployment.apps/tp-app   1/1     1            1           7m13s
+NAME                          READY   STATUS    RESTARTS   AGE
+pod/tp-app-744d595bcc-cbkqb   1/1     Running   0          7m13s
 NAME             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
-service/tp-app   ClusterIP   10.96.23.33   <none>        80/TCP    34h
+service/tp-app   ClusterIP   10.96.23.33   <none>        80/TCP    4d1h
 NAME                                               POD-SELECTOR   AGE
-networkpolicy.networking.k8s.io/default-deny-all   <none>         34h
-networkpolicy.networking.k8s.io/tp-app             app=tp-app     34h
+networkpolicy.networking.k8s.io/default-deny-all   <none>         4d1h
+networkpolicy.networking.k8s.io/tp-app             app=tp-app     4d1h
 

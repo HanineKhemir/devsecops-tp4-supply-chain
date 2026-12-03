@@ -31,6 +31,7 @@ TITLES = {
     "09-T3-unsigned": "T3 — image non signee poussee hors CI",
     "10-T4-pipeline": "T4 — pipeline complet sur du code sain",
     "11-github-actions": "gh run view — pipeline GitHub Actions",
+    "12-cve-block": "trivy image — nouvelle CVE OpenSSL : le pipeline refuse l'image",
 }
 
 RULES = [  # (regex, classe CSS) appliques ligne par ligne

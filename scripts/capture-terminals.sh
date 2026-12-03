@@ -52,7 +52,8 @@ DIGEST="$(cat reports/deployed-digest.txt)"
 { strip < evidence/T3-unsigned-image.log; } > $OUT/09-T3-unsigned.txt
 
 { strip < evidence/T4-full-pipeline.log | grep -E '==>|digest:|SBOM comp|local verify|rolled out|Running|pass"|status|T4 PASSED|Passed checks|pass: [0-9]|leaks found'; } > $OUT/10-T4-pipeline.txt
+{ strip < evidence/image-scan-openssl-cve-block.log | grep -E '==>'; strip < evidence/image-scan-openssl-cve-block.log | sed -n '/^Total:/,$p' | grep -E 'Total:|Library|CVE-|^[┌├└]|exit code'; } > $OUT/12-cve-block.txt
 
-{ run "gh run view 46253493289 -R HanineKhemir/devsecops-tp4-supply-chain | sed -n '1,18p'"; } > $OUT/11-github-actions.txt
+{ run "gh run view 47105532394 -R HanineKhemir/devsecops-tp4-supply-chain | sed -n '1,18p'"; } > $OUT/11-github-actions.txt
 
 echo "captures : $(ls $OUT | wc -l) fichiers dans $OUT"
