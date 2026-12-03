@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+  </defs>
+  <rect width="1000" height="470" fill="#fff"/>
+
+  <!-- 1. Developpeur -->
+  <rect x="15" y="40" width="185" height="330" rx="12" fill="#eef3fb" stroke="#0b3d91" stroke-width="2"/>
+  <text x="107" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b3d91">1. Développeur</text>
+  <text x="107" y="110" text-anchor="middle" font-size="15" fill="#222">écrit le code</text>
+  <text x="107" y="132" text-anchor="middle" font-size="15" fill="#222">et fait git commit</text>
+  <rect x="32" y="165" width="151" height="80" rx="8" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="107" y="192" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">Hook Gitleaks</text>
+  <text x="107" y="213" text-anchor="middle" font-size="13" fill="#333">bloque le commit</text>
+  <text x="107" y="231" text-anchor="middle" font-size="13" fill="#333">s'il y a un secret</text>
+  <text x="107" y="290" text-anchor="middle" font-size="13" fill="#555">git push</text>
+  <text x="107" y="308" text-anchor="middle" font-size="13" fill="#555">vers GitHub</text>
+
+  <line x1="200" y1="205" x2="252" y2="205" stroke="#334" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- 2. Pipeline -->
+  <rect x="255" y="40" width="390" height="330" rx="12" fill="#f4f6f9" stroke="#0b3d91" stroke-width="2"/>
+  <text x="450" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b3d91">2. Pipeline CI (GitHub Actions)</text>
+  <g font-size="14">
+    <rect x="275" y="85"  width="350" height="30" rx="6" fill="#fff" stroke="#c9d3e6"/><text x="288" y="105" fill="#222"><tspan font-weight="bold">① Secrets</tspan></text><text x="612" y="105" text-anchor="end" fill="#0b3d91">Gitleaks</text>
+    <rect x="275" y="120" width="350" height="30" rx="6" fill="#fff" stroke="#c9d3e6"/><text x="288" y="140" fill="#222"><tspan font-weight="bold">② Manifestes K8s (IaC)</tspan></text><text x="612" y="140" text-anchor="end" fill="#0b3d91">Trivy, Checkov</text>
+    <rect x="275" y="155" width="350" height="30" rx="6" fill="#fff" stroke="#c9d3e6"/><text x="288" y="175" fill="#222"><tspan font-weight="bold">③ Code Python</tspan></text><text x="612" y="175" text-anchor="end" fill="#0b3d91">Bandit</text>
+    <rect x="275" y="190" width="350" height="30" rx="6" fill="#fff" stroke="#c9d3e6"/><text x="288" y="210" fill="#222"><tspan font-weight="bold">④ Dépendances</tspan></text><text x="612" y="210" text-anchor="end" fill="#0b3d91">pip-audit</text>
+    <rect x="275" y="225" width="350" height="30" rx="6" fill="#fff" stroke="#c9d3e6"/><text x="288" y="245" fill="#222"><tspan font-weight="bold">⑤ Build + scan de l'image</tspan></text><text x="612" y="245" text-anchor="end" fill="#0b3d91">Docker, Trivy</text>
+    <rect x="275" y="260" width="350" height="30" rx="6" fill="#fff" stroke="#c9d3e6"/><text x="288" y="280" fill="#222"><tspan font-weight="bold">⑥ SBOM (liste du contenu)</tspan></text><text x="612" y="280" text-anchor="end" fill="#0b3d91">Syft</text>
+    <rect x="275" y="295" width="350" height="30" rx="6" fill="#e8f6ec" stroke="#1f7a3a"/><text x="288" y="315" fill="#1f7a3a"><tspan font-weight="bold">⑦ Signature de l'image</tspan></text><text x="612" y="315" text-anchor="end" fill="#1f7a3a">Cosign 🔑</text>
+  </g>
+  <text x="450" y="352" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">Une étape échoue ⇒ tout s'arrête ⇒ pas de signature</text>
+
+  <line x1="645" y1="205" x2="697" y2="205" stroke="#334" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="671" y="190" text-anchor="middle" font-size="11" fill="#1f7a3a" font-weight="bold">image</text>
+  <text x="671" y="226" text-anchor="middle" font-size="11" fill="#1f7a3a" font-weight="bold">signée</text>
+
+  <!-- 3. Cluster -->
+  <rect x="700" y="40" width="285" height="330" rx="12" fill="#eef3fb" stroke="#0b3d91" stroke-width="2"/>
+  <text x="842" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b3d91">3. Cluster Kubernetes</text>
+  <rect x="722" y="90" width="241" height="110" rx="10" fill="#fff8e6" stroke="#b4560a" stroke-width="2"/>
+  <text x="842" y="116" text-anchor="middle" font-size="15" font-weight="bold" fill="#b4560a">Kyverno vérifie</text>
+  <text x="842" y="143" text-anchor="middle" font-size="14" fill="#222">✔ l'image est signée par la CI ?</text>
+  <text x="842" y="166" text-anchor="middle" font-size="14" fill="#222">✔ le pod est sécurisé ?</text>
+  <text x="842" y="187" text-anchor="middle" font-size="12" fill="#555">(non root, non privilégié…)</text>
+  <line x1="780" y1="200" x2="780" y2="243" stroke="#1f7a3a" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="905" y1="200" x2="905" y2="243" stroke="#c0392b" stroke-width="2.5" marker-end="url(#r)"/>
+  <rect x="722" y="247" width="115" height="60" rx="8" fill="#e8f6ec" stroke="#1f7a3a" stroke-width="2"/>
+  <text x="780" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f7a3a">OUI</text>
+  <text x="780" y="293" text-anchor="middle" font-size="13" fill="#1f7a3a">pod créé</text>
+  <rect x="848" y="247" width="115" height="60" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="905" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">NON</text>
+  <text x="905" y="293" text-anchor="middle" font-size="13" fill="#c0392b">refusé</text>
+
+  <!-- Contournement -->
+  <rect x="440" y="400" width="300" height="50" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="590" y="422" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0392b">Image construite sur un PC</text>
+  <text x="590" y="440" text-anchor="middle" font-size="12" fill="#c0392b">kubectl apply, sans passer par la CI</text>
+  <path d="M740,425 L935,425 L935,312" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="845" y="417" text-anchor="middle" font-size="11" fill="#c0392b">pas de signature</text>
+</svg>

@@ -43,16 +43,7 @@ Aux TP1 à TP3, on a sécurisé le code, les dépendances, le pipeline et l'imag
 
 ## 2. La solution en un schéma
 
-```
- développeur ─► commit ─► pipeline CI ──────────────────► cluster Kubernetes
-                 │        1. secrets      Gitleaks          │
-         hook Gitleaks    2. IaC          Trivy, Checkov    Kyverno vérifie :
-         bloque les       3. code         Bandit            - image signée ?
-         secrets          4. dépendances  pip-audit         - pod durci ?
-                          5. image        build + Trivy     │
-                          6. SBOM         Syft              OUI ► pod créé
-                          7. signature    Cosign            NON ► refusé
-```
+<p align="center"><img src="docs/assets/schema-chaine.svg" width="100%"><br><em>Schéma — La chaîne complète : du commit au cluster.</em></p>
 
 Chaque étape du pipeline est **bloquante** : si un contrôle échoue, on s'arrête, et l'image n'est jamais signée. Sans signature, Kyverno refuse l'image.
 
