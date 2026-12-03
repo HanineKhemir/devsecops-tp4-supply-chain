@@ -26,7 +26,7 @@ spec:
       containers:
         - name: tp-app
           # Immutable reference by digest. Updated by the pipeline after build + sign.
-          image: kind-registry:5000/tp-app@sha256:ca8d05761c5d7d4bb4f52960c0fcfaa0dd758892479d4f6c84be0187ac3c3430
+          image: kind-registry:5000/tp-app@sha256:d0e6a79eff7400bb60074030650fa1b5d59e7e4135ad8279ba43fd9987f050dc
           imagePullPolicy: Always
           ports:
             - name: http
