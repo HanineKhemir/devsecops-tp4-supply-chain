@@ -62,12 +62,22 @@ Deux trous restent après les TP1 à TP3 :
 
 Trivy et Checkov lisent les fichiers Kubernetes et listent les erreurs de sécurité. Au départ : **3 problèmes HIGH** et **20 contrôles ratés** sur 89.
 
-| Avant | Après |
-|---|---|
-| `privileged: true`, root | Non privilégié, utilisateur 65532 |
-| Disque en écriture, toutes les capabilities | Lecture seule, `drop: ["ALL"]` |
-| Image `:latest`, pas de limites | Image fixée par digest, limites CPU/RAM |
-| Aucune règle réseau | NetworkPolicy : tout bloqué sauf le port 8080 et le DNS |
+Le tableau liste **tous** les problèmes trouvés (règle Trivy `KSV` ou Checkov `CKV`) et leur correction :
+
+| Problème trouvé | Règles | Correction |
+|---|---|---|
+| Conteneur **privilégié** | KSV-0017 **(HIGH)**, CKV_K8S_16 | `privileged: false` |
+| Tourne en **root** | KSV-0118 **(HIGH)**, CKV_K8S_23, CKV_K8S_29, CKV_K8S_40 | `runAsNonRoot: true`, utilisateur 65532 |
+| Disque en **écriture** | KSV-0014 **(HIGH)**, CKV_K8S_22 | `readOnlyRootFilesystem: true` |
+| Escalade de privilèges possible | CKV_K8S_20 | `allowPrivilegeEscalation: false` |
+| Capabilities Linux en trop | CKV_K8S_28, CKV_K8S_37 | `capabilities.drop: ["ALL"]` |
+| Pas de profil seccomp | CKV_K8S_31 | `seccompProfile: RuntimeDefault` |
+| Image `:latest`, sans digest | CKV_K8S_14, CKV_K8S_43 | Image fixée par digest SHA-256 |
+| Pas de limites CPU/RAM | CKV_K8S_10 à 13 | requests et limits CPU/mémoire |
+| Pas de probes (santé) | CKV_K8S_8, CKV_K8S_9 | liveness et readiness sur `/api/health` |
+| Jeton Kubernetes monté | CKV_K8S_38 | `automountServiceAccountToken: false` |
+| Namespace `default` | CKV_K8S_21 | Namespace `tp-app` (PSA `restricted`) |
+| Aucune règle réseau | (audit) | NetworkPolicy : tout bloqué sauf le port 8080 et le DNS |
 
 <p align="center"><img src="docs/screenshots/04-iac-after.png" width="75%"><br><em>Figure 2 — Après : 0 problème HIGH, Checkov 89/89, l'application tourne.</em></p>
 
